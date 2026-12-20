@@ -29,6 +29,22 @@ The names in `code style` below are the [`outputs.analysis`](mod-format.md#analy
 
 The 30 ms are a compromise: longer than one stroke of an engine at 35 Hz and above, shorter than the gap between shots at 16 per second.
 
+## Together with the game's own rumble
+
+Haptics from sound effects are laid **over** the rumble that the game already sends; they do not replace it. The rules below exist in the host app and are tested by calculation only. Reading the game's rumble is not implemented yet.
+
+The game's large motor becomes the low band and its small motor the high band, at fixed frequencies to begin with: 160 and 320 Hz. Both layers are combined just before the controller's format. The settings are [`outputs.blend`](mod-format.md#blend) of a mod:
+
+1. The game's layer is multiplied by `nativeGain`, up to full strength.
+2. The sound layer is multiplied by `audioGain`, and turned down by up to `duckDb` while the stronger of the game's two motors is at full strength. This keeps the two from blurring.
+3. `mix` adds them. When the sum comes near the controller's limit, the sound layer is turned down gradually, so that it never needs more than the room the game's layer leaves. `max` takes the stronger one in each band. `nativeOnly` and `audioOnly` are for comparison.
+
+A common limiter over the sum would also turn down the game's own rumble. Here only the sound layer gives way, so with `mix` and `max` the result is never weaker than the game's layer alone, also after rounding to the steps of the controller's format. The price: while the game rumbles at full strength, sounds add little or nothing.
+
+Not settled yet: "full strength" here is our own limit for the controller, which may be below what the game reaches without HapticBus.
+
+Where a band can only have one frequency, it lies between those of the two layers, nearer to the stronger one.
+
 ## From frames to a controller
 
 Every output applies its own limits last, after all settings of the mod and the player.
@@ -38,7 +54,7 @@ Every output applies its own limits last, after all settings of the mod and the 
 - *Crisp* puts three steps into each packet, about 5 ms each (estimated, not measured). Hits are short and hard, but this style leaves the bands at 160 and 320 Hz, so the pitch is lost. On a hit it plays 5 ms high, 10 ms low, then up to three weaker bounces; this shape was chosen by feel, for metal on metal.
 - *Pitch* sends one frequency and strength per band. A hit lasts two packets. If several frames fall into one packet, the strongest wins, because an average would hide short hits. The low band is moved to 157–168 Hz, where the controller responds best, and the high band to 250–400 Hz.
 
-Both bands of one side together never exceed 0.5, or 0.71 for at most 15 ms at the start of a hit in the crisp style. These limits are our own.
+Both bands of one side together never exceed 0.5, or 0.71 for at most 15 ms at the start of a hit in the crisp style. The part above 0.5 has to be saved up by quieter moments before it, so that the mean square stays within that of a steady 0.5, also while the game itself rumbles. These limits are our own.
 
 ## Delay
 

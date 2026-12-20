@@ -196,7 +196,8 @@ Many games already make the controller rumble. HapticBus is meant to **add** hap
 | `audioGain` | 0–4 | 1 | Strength of the haptics made from sound effects |
 | `duckDb` | 0–24 | 6 | How far the haptics made from sound effects are lowered while the game's own rumble is at full strength, so that the two do not blur |
 
-- In `mix`, only the haptics made from sound effects give way to make room. The game's own rumble stays as it is.
+- In `mix`, only the haptics made from sound effects give way; the game's own rumble is not turned down to make room for them. See [how the two are combined](haptics-engine.md#together-with-the-games-own-rumble).
+- The validator warns about `audioOnly` and `nativeGain: 0`, because the game's own rumble would be lost, and about `nativeOnly`, because the mod's sound effects would do nothing.
 - Sound-list mods can use `outputs.blend` too.
 
 ```json
