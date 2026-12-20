@@ -44,7 +44,12 @@ Lock-free single-producer / single-consumer shared memory, one channel per actua
 ### Host app
 
 - **Mod manager:** downloads the mod index, matches the running game by executable name (and hash when present), enforces the [anti-cheat policy](anticheat-policy.md).
-- **Haptics engine:** turns audio into haptic signals. For voice-coil controllers this can be close to the waveform itself (band-limited, compressed); for rumble motors it is an envelope.
+- **Haptics engine:** turns audio into haptic signals, in one of three ways depending on the hardware:
+  - **Waveform** (voice coils): close to the audio waveform itself, band-limited and compressed.
+  - **Parametric** (HD Rumble linear resonant actuators): extracts frequency and amplitude from the audio and sends them at the rate the controller can accept.
+  - **Envelope** (rumble motors): strength only.
+
+  Every output backend must cap the maximum strength, because some actuators can be damaged when driven at full power.
 - **Output backends:** one per controller family. Each declares its actuators and capabilities.
 - **Coexistence:** must play nicely with vendor software. For Flydigi controllers this means using the firmware's third-party takeover and the vendor engine's ownership lease rather than fighting over the device. See [protocols/flydigi-apex6.md](protocols/flydigi-apex6.md).
 

@@ -52,6 +52,7 @@ More detail: [docs/architecture.md](docs/architecture.md)
 | Tier | Controllers | What you get |
 |---|---|---|
 | Voice-coil / HD haptics | Flydigi Apex 6 series, Sony DualSense / DualSense Edge | Full-detail haptics from the SFX audio |
+| HD Rumble (linear resonant actuators) | Nintendo Switch Pro Controller, Nintendo Switch 2 Pro Controller | Frequency and strength follow the SFX audio |
 | Rumble motors | Any XInput controller (Xbox and compatibles) | SFX-driven rumble — BGM and dialogue no longer shake your hands |
 
 Want your controller supported? Open a [controller support request](../../issues/new/choose).
@@ -82,7 +83,7 @@ HapticBus **will not inject into games protected by anti-cheat** while that anti
 
 ## Disclaimer
 
-HapticBus is an independent, unofficial project. It is not affiliated with, endorsed by or sponsored by Flydigi, Sony Interactive Entertainment, Microsoft, Audiokinetic, Firelight Technologies, Epic Games, Unity Technologies, or any game publisher. All trademarks belong to their owners and are used only to describe compatibility.
+HapticBus is an independent, unofficial project. It is not affiliated with, endorsed by or sponsored by Flydigi, Sony Interactive Entertainment, Nintendo, Microsoft, Audiokinetic, Firelight Technologies, Epic Games, Unity Technologies, or any game publisher. All trademarks belong to their owners and are used only to describe compatibility.
 
 Mods never contain game audio or other game assets.
 

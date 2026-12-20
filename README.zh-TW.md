@@ -52,6 +52,7 @@ HapticBus 直接接進遊戲的音效引擎，**只把你要的 bus** 送給手�
 | 等級 | 手把 | 效果 |
 |---|---|---|
 | 音圈／HD 觸覺 | 飛智八爪魚 6 系列、Sony DualSense / DualSense Edge | 用音效訊號驅動完整細節的觸覺 |
+| HD 震動（線性馬達） | 任天堂 Switch Pro 手把、Switch 2 Pro 手把 | 震動的頻率和強度跟著音效走 |
 | 轉子馬達 | 任何 XInput 手把（Xbox 及相容手把） | 由音效驅動的震動 —— BGM 和對話不會再讓手把亂震 |
 
 希望支援你的手把？請開一個[手把支援請求](../../issues/new/choose)。
@@ -82,7 +83,7 @@ Wwise · FMOD · Unreal Engine（透過 UE4SS）· Unity（透過 BepInEx / Melo
 
 ## 聲明
 
-HapticBus 是獨立的非官方專案，與飛智（Flydigi）、Sony Interactive Entertainment、Microsoft、Audiokinetic、Firelight Technologies、Epic Games、Unity Technologies 以及任何遊戲發行商均無關聯，也未獲其背書或贊助。所有商標皆屬各自的擁有者，這裡僅用於說明相容性。
+HapticBus 是獨立的非官方專案，與飛智（Flydigi）、Sony Interactive Entertainment、Nintendo、Microsoft、Audiokinetic、Firelight Technologies、Epic Games、Unity Technologies 以及任何遊戲發行商均無關聯，也未獲其背書或贊助。所有商標皆屬各自的擁有者，這裡僅用於說明相容性。
 
 MOD 一律不包含遊戲的音訊或其他遊戲素材。
 

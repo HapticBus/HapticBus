@@ -11,6 +11,8 @@ src/
   outputs/
     flydigi-apex6/ Flydigi Apex 6 series backend
     dualsense/     Sony DualSense backend
+    switch-pro/    Nintendo Switch Pro Controller backend (HD Rumble)
+    switch2-pro/   Nintendo Switch 2 Pro Controller backend (HD Rumble 2)
     xinput/        generic rumble backend
   shared/          ring-buffer layout and mod-format types shared by host and adapters
 tools/

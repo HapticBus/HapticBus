@@ -15,8 +15,9 @@ body:
       label: Haptic hardware / 觸覺硬體
       options:
         - Voice coils (VCM / HD haptics) / 音圈
+        - Linear resonant actuators (HD Rumble) / 線性馬達
         - Rumble motors / 轉子馬達
-        - Both / 兩者都有
+        - More than one of these / 不只一種
         - Not sure / 不確定
     validations:
       required: true

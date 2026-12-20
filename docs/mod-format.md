@@ -97,6 +97,8 @@ Abstract actuators: `gripLeft`, `gripRight`, `triggerLeft`, `triggerRight`. Gain
 
 Each output backend maps actuators onto its hardware. On XInput pads, for example, grips become the low/high-frequency motors and triggers become impulse triggers where available, or fold into the grips.
 
+On controllers without trigger actuators (e.g. Nintendo Switch Pro Controller and Switch 2 Pro Controller), trigger output is folded into the grip on the same side: `triggerLeft` into `gripLeft`, `triggerRight` into `gripRight`.
+
 ## Levels
 
 | Level | Requirement |
