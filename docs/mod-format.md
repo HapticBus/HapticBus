@@ -94,12 +94,13 @@ Some games have no bus or event names to filter by, for example games that use X
 
 ```json
 "engine": { "type": "other", "loader": "proxy-dll", "adapter": "xaudio2-soundlist" },
-"sounds": { "file": "sounds.tsv", "send": ["sfx", "footstep", "ui", "ambience", "other"] }
+"sounds": { "file": "sounds.tsv" }
 ```
 
 - With the `xaudio2-soundlist` adapter, `sounds` is required and `routing` is not allowed. In every other mod it is the other way round.
 - `sounds.file` is always `sounds.tsv`.
-- `sounds.send` lists the categories that reach the controller: at least one, none twice. To remove only music and voice, list all five shown above, not just `sfx`.
+- `sounds.send` is optional. It lists the [categories](#categories) that reach the controller, at least one and none twice, for example `"send": ["sfx", "vocal", "ui"]`.
+- **Without `send`, only `sfx` and `vocal` are sent.** Interface sounds, ambience and everything in `other` stay out. To keep out only music and speech, list every category except `music` and `voice`.
 - These mods must be `level: 1` for now, because a `mapping` target cannot name a category yet.
 
 ### sounds.tsv
@@ -109,19 +110,34 @@ UTF-8 without BOM, columns separated by tabs, at least one sound, 5 MB at most. 
 ```
 bytes	hash	category	name
 48000	00000000000000a1	sfx	example_hit
-12000	00000000000000b1	footstep	example_step_stone
+12000	00000000000000b1	vocal	example_roar
 ```
 
 | Column | Rule |
 |---|---|
 | `bytes` | Size of the sound data in bytes, from 1 to 4294967295 |
 | `hash` | Fingerprint of the start of the sound: 16 lowercase hexadecimal characters. `cbf29ce484222325` is not allowed; it means that no fingerprint could be made because the sound starts with silence |
-| `category` | `sfx`, `footstep`, `ui`, `ambience`, `other`, `music` or `voice` |
+| `category` | One of the [categories](#categories) below |
 | `name` | The game's internal file name, 1 to 128 characters, no control characters. Only for people to read; not used for matching |
 
 - A sound is recognised by `bytes` **and** `hash` together, so that pair must be unique. Different sounds can share a hash.
 - Sounds that are not in the list are never sent, so music and voice do not have to be listed.
-- The validator warns when `send` includes `music` or `voice`, or a category that no sound in the list has.
+- The validator warns when `send` includes `music` or `voice`, or a category that no sound in the list has. Without `send`, it warns only when the list has neither `sfx` nor `vocal`, because nothing would be sent.
+
+### Categories
+
+| Category | For | Sent without `send` |
+|---|---|---|
+| `sfx` | Sound effects, such as hits and explosions | Yes |
+| `vocal` | Voices without speech, such as shouts, screams and the roar of a boss | Yes |
+| `voice` | Speech, such as dialogue and narration | No |
+| `music` | Music | No |
+| `ambience` | Background sounds, such as wind and rain | No |
+| `ui` | Menus and other interface sounds | No |
+| `other` | Everything that fits nowhere else | No |
+| `footstep` | Footsteps | No |
+
+`vocal` and `voice` are separate so that a roar can be felt while speech stays out. A line of dialogue is `voice`, even when it is shouted.
 
 ## Mapping (Lv2+)
 
