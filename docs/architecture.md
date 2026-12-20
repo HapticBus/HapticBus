@@ -51,7 +51,7 @@ Lock-free single-producer / single-consumer shared memory, one channel per actua
 
   Every output backend must cap the maximum strength, because some actuators can be damaged when driven at full power.
 - **Output backends:** one per controller family. Each declares its actuators and capabilities.
-- **Coexistence:** must play nicely with vendor software. For Flydigi controllers this means using the firmware's third-party takeover and the vendor engine's ownership lease rather than fighting over the device. See [protocols/flydigi-apex6.md](protocols/flydigi-apex6.md).
+- **Coexistence:** must play nicely with vendor software. For Flydigi controllers this means using the firmware's third-party takeover and the vendor engine's ownership lease rather than fighting over the device. On the Apex 6 Pro there is another option, confirmed to work: feed SFX-only audio to the vendor engine and let it do the audio-to-haptics step; strength is then set in the vendor's app. This shortcut is specific to Flydigi. On every other controller, audio-to-haptics and strength tuning are the host app's job. See [protocols/flydigi-apex6.md](protocols/flydigi-apex6.md).
 
 ### Mod Studio
 

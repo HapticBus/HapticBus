@@ -52,9 +52,12 @@ Stored per profile as four curves (left/right trigger, left/right grip) that map
 
 Audio-to-haptics runs in a local native program, not in the controller or the web page. Observed behaviour 🎮:
 
-- With a per-game profile enabled, it captures only the process registered for that profile. The process does not have to be in the foreground, and its audio can go to a non-default output device. (Tested with a small helper program registered as a custom game.)
+- With a per-game profile enabled, it captures only the process registered for that profile. The process does not have to be in the foreground, and its audio can go to a non-default output device. (Tested with a small helper program registered by hand as a custom game.)
+- It kept capturing the helper while a real game ran in the foreground, so only the sound effects the helper played reached the controller. Tested with one game on one PC; whether this holds when that game has its own profile enabled is unknown.
 - Without one, it falls back to the whole system mix of the default output device, music included.
 - Only one client controls the controller at a time. An open configurator page can make the engine stop its output.
+
+Strength and feel are set in the vendor's own app. On this path HapticBus passes the sound effects on at the game's own volume and adds no tuning of its own.
 
 The real-time voice-coil stream is produced by that program and is **not yet documented**.
 

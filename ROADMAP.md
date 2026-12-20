@@ -2,9 +2,10 @@
 
 ## Phase 0 — Research (now)
 
-- [ ] Flydigi Apex 6 Pro: confirm device info and third-party takeover over HID (read-only first)
+- [x] Flydigi Apex 6 Pro: read device info and third-party takeover status over HID (read-only)
+- [ ] Flydigi Apex 6 Pro: enable third-party takeover and document what changes
 - [ ] Flydigi X-Haptics Engine: map its local API and ownership lease
-- [ ] Route A: can the vendor engine be fed SFX-only audio from a helper process?
+- [x] Route A: can the vendor engine be fed SFX-only audio from a helper process? **Yes**, confirmed on an Apex 6 Pro in one game on one PC, with music and voice kept out. Long combat sessions and other games are still untested.
 - [ ] Route B: capture the HID traffic that drives the voice coils; document the stream format
 - [ ] Nintendo Switch Pro Controller: HD Rumble output prototype (the protocol is fully documented by the community, which makes it a candidate for the first output backend)
 - [ ] Nintendo Switch 2 Pro Controller on Windows: confirm the USB initialisation sequence and the HD Rumble 2 encoding
