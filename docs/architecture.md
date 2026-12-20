@@ -9,7 +9,7 @@
 │              │  (plus a live list of all buses/events,        │
 │              │   used by Mod Studio)                          │
 └──────────────┼────────────────────────────────────────────────┘
-               │ shared-memory ring buffer (per actuator group)
+               │ shared-memory ring buffer (one stereo set per sound category)
 ┌──────────────▼──────────── host app ──────────────────────────┐
 │  mod manager ── picks the mod for the running game            │
 │  haptics engine ── audio → haptic signal (per actuator)       │
@@ -33,13 +33,17 @@ One adapter per audio engine family, shipped and signed by upstream. Mods never 
 
 Each adapter:
 
-- applies the mod's `routing` / `mapping` and writes audio into the ring buffer, already split per actuator group;
+- applies the mod's `routing` (or `sounds` list) and writes the audio into the ring buffer, split by sound category. It knows nothing about the controller;
 - exposes a live list of buses and events with levels, for Mod Studio;
 - never changes what the player hears.
 
 ### Ring buffer
 
-Lock-free single-producer / single-consumer shared memory, one channel per actuator group, fixed sample rate (target 48 kHz float). Latency target: **under 20 ms** of processing, from the adapter writing a sound to the host sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller.
+Lock-free single-producer / single-consumer shared memory, fixed sample rate (target 48 kHz float). It carries one stereo set per sound category: up to 8 sets, each tagged with the category ID from the mod. Which motor a set ends up on is decided entirely by the host app, which applies the mod's `mapping` to the controller in use.
+
+> This is the design we are working towards. The current prototype sends a single stereo mix of all sound effects.
+
+Latency target: **under 20 ms** of processing, from the adapter writing a sound to the host sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller.
 
 ### Host app
 
