@@ -60,7 +60,7 @@ Keep music and voice out, send everything else:
 | `routing` | ✅, except in sound-list mods | Which audio reaches the controller |
 | `sounds` | Sound-list mods ✅ | Replaces `routing`; see [Sound-list mods](#sound-list-mods) |
 | `mapping` | Lv2+ ✅ | Which audio goes to which actuator |
-| `outputs` | | Gains, and optional [analysis](#analysis) settings |
+| `outputs` | | Gains, and optional [analysis](#analysis) and [blend](#blend) settings |
 
 ## Routing
 
@@ -182,6 +182,30 @@ A `mapping` entry can carry its own `analysis`. Write **only the fields you want
 ```
 
 Here `Weapons` uses a stronger pulse and still gets the -45 dB gate and the 30–6000 Hz band.
+
+## Blend
+
+Many games already make the controller rumble. HapticBus is meant to **add** haptics from sound effects on top of that rumble, not to replace it. `outputs.blend` sets how the two are combined. Everything is optional.
+
+> These settings cannot be used yet. HapticBus does not read or pass on a game's own rumble so far; only the format is defined.
+
+| Field | Range | Default | Meaning |
+|---|---|---|---|
+| `mode` | `mix`, `max`, `nativeOnly`, `audioOnly` | `mix` | `mix` adds both, `max` uses the stronger one. `nativeOnly` and `audioOnly` use just one of them and are meant for comparing and debugging |
+| `nativeGain` | 0–4 | 1 | Strength of the game's own rumble |
+| `audioGain` | 0–4 | 1 | Strength of the haptics made from sound effects |
+| `duckDb` | 0–24 | 6 | How far the haptics made from sound effects are lowered while the game's own rumble is at full strength, so that the two do not blur |
+
+- In `mix`, only the haptics made from sound effects give way to make room. The game's own rumble stays as it is.
+- Sound-list mods can use `outputs.blend` too.
+
+```json
+"outputs": {
+  "blend": { "audioGain": 0.8, "duckDb": 9 }
+}
+```
+
+This suits a game whose own rumble is already good: the sound effects are a little weaker, and step back further while the game rumbles.
 
 ## Levels
 

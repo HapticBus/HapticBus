@@ -63,6 +63,6 @@ Runs with the game. Shows every bus/event live with level meters, lets the autho
 
 ## Open questions
 
-- XInput rumble conflicts: the game also drives the motors. Sum, max, or let the mod choose?
+- The game's own rumble: haptics from sound effects should be added on top of it, and a mod can choose how ([`outputs.blend`](mod-format.md#blend)). Not implemented yet. How to get at that rumble without another tool writing to the same controller is still open.
 - Whether a game with no hookable engine should fall back to real-time source separation (speech / music / effects) on the process's audio, at higher latency.
 - Lv3 effect asset format (schema v2).
