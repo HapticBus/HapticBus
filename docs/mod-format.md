@@ -143,7 +143,7 @@ On controllers without trigger actuators (e.g. Nintendo Switch Pro Controller an
 
 `outputs.analysis` tunes how sound is turned into haptics. Everything is optional; leave it out and the defaults are used.
 
-> The host app does not implement any `analysis` field yet. The format is defined first so that mods and tools can agree on it.
+> These settings cannot be used yet. A first version of the [haptics engine](haptics-engine.md) reads them, but the host app has not been released and the engine does not drive a controller yet. Settings in a `mapping` entry have no effect in that version.
 
 | Field | Range | Default | Meaning |
 |---|---|---|---|

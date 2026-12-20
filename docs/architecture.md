@@ -48,7 +48,7 @@ Latency target: **under 20 ms** of processing, from the adapter writing a sound 
 ### Host app
 
 - **Mod manager:** downloads the mod index, matches the running game by executable name (and hash when present), enforces the [anti-cheat policy](anticheat-policy.md).
-- **Haptics engine:** turns audio into haptic signals, in one of three ways depending on the hardware:
+- **Haptics engine** ([how it works](haptics-engine.md)): turns audio into haptic signals, in one of three ways depending on the hardware:
   - **Waveform** (voice coils): close to the audio waveform itself, band-limited and compressed.
   - **Parametric** (HD Rumble linear resonant actuators): extracts frequency and amplitude from the audio and sends them at the rate the controller can accept.
   - **Envelope** (rumble motors): strength only.
