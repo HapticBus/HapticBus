@@ -137,7 +137,7 @@ bytes	hash	category	name
 | `other` | Everything that fits nowhere else | No |
 | `footstep` | Footsteps | No |
 
-`vocal` and `voice` are separate so that a roar can be felt while speech stays out. A line of dialogue is `voice`, even when it is shouted.
+`vocal` and `voice` are separate so that a roar can be felt while speech stays out. A line of dialogue or the name of an attack is `voice`, even when it is shouted.
 
 ## Mapping (Lv2+)
 
