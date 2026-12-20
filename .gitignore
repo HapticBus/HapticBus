@@ -1,0 +1,33 @@
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDEs and editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*~
+
+# Build output
+[Bb]in/
+[Oo]bj/
+build/
+out/
+dist/
+*.obj
+*.pdb
+*.ilk
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets and local settings
+.env
+*.local.json

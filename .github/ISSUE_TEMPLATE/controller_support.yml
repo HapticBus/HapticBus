@@ -1,0 +1,39 @@
+name: Controller support request / 手把支援請求
+description: Ask for a controller to be supported by HapticBus
+labels: ["controller"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Controller model / 手把型號
+      placeholder: e.g. Flydigi Apex 6 Pro
+    validations:
+      required: true
+  - type: dropdown
+    id: haptics
+    attributes:
+      label: Haptic hardware / 觸覺硬體
+      options:
+        - Voice coils (VCM / HD haptics) / 音圈
+        - Rumble motors / 轉子馬達
+        - Both / 兩者都有
+        - Not sure / 不確定
+    validations:
+      required: true
+  - type: input
+    id: vidpid
+    attributes:
+      label: USB VID / PID
+      description: Device Manager → device → Details → Hardware Ids / 裝置管理員 → 詳細資料 → 硬體識別碼
+      placeholder: VID_xxxx&PID_xxxx
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection / 連線方式
+      multiple: true
+      options: [USB, 2.4 GHz dongle, Bluetooth]
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else / 其他資訊
+      description: Vendor software, existing open-source drivers, your willingness to test / 官方軟體、已知的開源驅動、你能否協助測試

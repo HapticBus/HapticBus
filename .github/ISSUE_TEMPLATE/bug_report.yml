@@ -1,0 +1,32 @@
+name: Bug report / 問題回報
+description: Something in the host app, an adapter or a backend doesn't work
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: HapticBus version / 版本
+    validations:
+      required: true
+  - type: input
+    id: controller
+    attributes:
+      label: Controller and connection / 手把與連線方式
+      placeholder: e.g. Apex 6 Pro, 2.4 GHz
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game and mod version (if any) / 遊戲與 MOD 版本
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected / 發生了什麼、預期是什麼
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / 日誌
+      render: text

@@ -1,0 +1,91 @@
+# HapticBus
+
+**Feel the game, not the soundtrack.**
+
+English | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
+
+HapticBus is a community project that brings **audio-driven haptics to any controller, with music and dialogue kept out**.
+
+> ⚠️ **Status: early development.** Nothing is usable yet. Star / watch the repo if you want to follow along, or jump in if you want to help build it.
+
+---
+
+## The problem
+
+Audio-to-haptics features (built into some controllers, or provided by third-party tools) listen to the game's **whole audio mix**. They can't tell an explosion from the soundtrack, so the controller buzzes along with the BGM and with every line of dialogue. AI filters help a little, but they always leak.
+
+Native haptics only exist in the few games that were written for one specific controller, and even then the PC support is often poor.
+
+## The idea
+
+Games don't mix their audio into one blob until the very end. Inside the game's audio engine (Wwise, FMOD, Unreal, Unity…), **sound effects, music and voice live on separate buses**.
+
+HapticBus taps the game's audio engine and sends **only the buses you want** to your controller:
+
+```
+Game audio engine
+ ├─ Music bus ─────────┐
+ ├─ Voice bus ─────────┼──► your speakers / headphones (unchanged)
+ └─ SFX bus ───────────┘
+        │
+        └──► HapticBus ──► audio-to-haptics ──► controller
+```
+
+You still hear everything exactly as before. Your hands only feel what should be felt.
+
+## How it fits together
+
+| Part | What it does | Who maintains it |
+|---|---|---|
+| **Host app** | Runs in the background, turns audio into haptics, drives your controller, manages and updates mods | Upstream |
+| **Engine adapters** | Hook a family of games (Wwise, FMOD, Unreal, Unity), list their buses and events, tap the selected audio | Upstream + core contributors |
+| **Game mods** | A small **data file** per game: which buses/events go to the controller, and how strongly | **Everyone** — see [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
+| **Output backends** | Talk to each controller family | Upstream + contributors |
+| **Mod Studio** | Shows every bus and event live while the game runs, lets you audition and feel them, exports a mod in one click | Upstream |
+
+Most mods are **pure data**: no code, no DLLs. That makes them safe to review and easy to update when a game patches.
+
+More detail: [docs/architecture.md](docs/architecture.md)
+
+## Controllers (planned)
+
+| Tier | Controllers | What you get |
+|---|---|---|
+| Voice-coil / HD haptics | Flydigi Apex 6 series, Sony DualSense / DualSense Edge | Full-detail haptics from the SFX audio |
+| Rumble motors | Any XInput controller (Xbox and compatibles) | SFX-driven rumble — BGM and dialogue no longer shake your hands |
+
+Want your controller supported? Open a [controller support request](../../issues/new/choose).
+
+## Game engines (planned)
+
+Wwise · FMOD · Unreal Engine (via UE4SS) · Unity (via BepInEx / MelonLoader)
+
+## Mod levels
+
+| Level | What it does |
+|---|---|
+| **Lv1** | Keep music and voice out; everything else goes through generic audio-to-haptics |
+| **Lv2** | Route specific buses/events to specific actuators (e.g. gunshots → right trigger) |
+| **Lv3** | Hand-tuned haptic effects for specific events |
+
+Lv1 is quick to make with Mod Studio, so most games can get one fast.
+
+## Anti-cheat
+
+HapticBus **will not inject into games protected by anti-cheat** while that anti-cheat is active. Online games with kernel anti-cheat are out of scope. See [docs/anticheat-policy.md](docs/anticheat-policy.md).
+
+## Contributing
+
+- Make a mod for a game you play → [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods)
+- Work on the host app, adapters or controller support → [CONTRIBUTING.md](CONTRIBUTING.md)
+- Plans → [ROADMAP.md](ROADMAP.md)
+
+## Disclaimer
+
+HapticBus is an independent, unofficial project. It is not affiliated with, endorsed by or sponsored by Flydigi, Sony Interactive Entertainment, Microsoft, Audiokinetic, Firelight Technologies, Epic Games, Unity Technologies, or any game publisher. All trademarks belong to their owners and are used only to describe compatibility.
+
+Mods never contain game audio or other game assets.
+
+## License
+
+Host app and adapters: [GPL-3.0](LICENSE). Mods in [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods): CC0-1.0.

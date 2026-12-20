@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Request a game / 許願遊戲
+    url: https://github.com/HapticBus/hapticbus-mods/issues/new/choose
+    about: Game requests and mod bugs go to the mod repository / 遊戲許願和 MOD 問題請到 MOD 庫
+  - name: Questions & ideas / 問題與想法
+    url: https://github.com/HapticBus/HapticBus/discussions
+    about: Ask and discuss in Discussions / 到 Discussions 發問與討論

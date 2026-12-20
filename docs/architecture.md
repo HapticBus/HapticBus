@@ -1,0 +1,59 @@
+# Architecture
+
+```
+┌──────────────────────── game process ────────────────────────┐
+│  audio engine (Wwise / FMOD / Unreal / Unity)                 │
+│     buses ──► normal output ──► speakers / headphones         │
+│       │                                                       │
+│       └─ engine adapter: taps only the routed buses/events    │
+│              │  (plus a live list of all buses/events,        │
+│              │   used by Mod Studio)                          │
+└──────────────┼────────────────────────────────────────────────┘
+               │ shared-memory ring buffer (per actuator group)
+┌──────────────▼──────────── host app ──────────────────────────┐
+│  mod manager ── picks the mod for the running game            │
+│  haptics engine ── audio → haptic signal (per actuator)       │
+│  output backend ── Flydigi Apex 6 / DualSense / XInput / …    │
+│  coexistence ── takes or yields control of the controller     │
+└───────────────────────────────────────────────────────────────┘
+```
+
+## Components
+
+### Engine adapters
+
+One adapter per audio engine family, shipped and signed by upstream. Mods never ship code.
+
+| Engine | Approach | Loader |
+|---|---|---|
+| Wwise | Hook the sound engine; tap the output of selected busses / events | proxy DLL |
+| FMOD | Attach a capture DSP to the channel group of selected buses | proxy DLL |
+| Unreal | Register a submix buffer listener on selected submixes | UE4SS |
+| Unity | Tap selected AudioMixer groups | BepInEx / MelonLoader |
+
+Each adapter:
+
+- applies the mod's `routing` / `mapping` and writes audio into the ring buffer, already split per actuator group;
+- exposes a live list of buses and events with levels, for Mod Studio;
+- never changes what the player hears.
+
+### Ring buffer
+
+Lock-free single-producer / single-consumer shared memory, one channel per actuator group, fixed sample rate (target 48 kHz float). Latency target: **under 20 ms** from game audio to actuator.
+
+### Host app
+
+- **Mod manager:** downloads the mod index, matches the running game by executable name (and hash when present), enforces the [anti-cheat policy](anticheat-policy.md).
+- **Haptics engine:** turns audio into haptic signals. For voice-coil controllers this can be close to the waveform itself (band-limited, compressed); for rumble motors it is an envelope.
+- **Output backends:** one per controller family. Each declares its actuators and capabilities.
+- **Coexistence:** must play nicely with vendor software. For Flydigi controllers this means using the firmware's third-party takeover and the vendor engine's ownership lease rather than fighting over the device. See [protocols/flydigi-apex6.md](protocols/flydigi-apex6.md).
+
+### Mod Studio
+
+Runs with the game. Shows every bus/event live with level meters, lets the author mute, solo, audition and feel each one on the controller, then exports a valid `mod.json`. This is what lets non-programmers make mods.
+
+## Open questions
+
+- XInput rumble conflicts: the game also drives the motors. Sum, max, or let the mod choose?
+- Whether a game with no hookable engine should fall back to real-time source separation (speech / music / effects) on the process's audio, at higher latency.
+- Lv3 effect asset format (schema v2).

@@ -1,0 +1,91 @@
+# HapticBus
+
+**只震该震。**
+
+[English](README.md) | [繁體中文](README.zh-TW.md) | 简体中文
+
+HapticBus 是一个社区项目：让**任何手柄**都能享有声音驱动的触觉反馈，而且**背景音乐和人声不会跟着震**。
+
+> ⚠️ **目前状态：早期开发中**，还没有能用的版本。想追进度可以 Star 或 Watch，想一起做的话非常欢迎。
+
+---
+
+## 问题在哪
+
+现有的「声音转震动」功能（有些手柄内置，也有第三方工具）听的是游戏**混好的整段音频**。它分不出爆炸声和配乐，所以 BGM 一下、角色一开口，手柄就跟着震。AI 过滤能改善一点，但永远滤不干净。
+
+原生触觉则只存在于少数专门为某款手柄写过的游戏，而且在 PC 上的支持常常很差。
+
+## 解决的思路
+
+游戏在最后输出之前，音频并不是混成一团的。在游戏的音效引擎里（Wwise、FMOD、Unreal、Unity……），**音效、音乐、人声本来就分在不同的 bus**。
+
+HapticBus 直接接进游戏的音效引擎，**只把你要的 bus** 送给手柄：
+
+```
+游戏音效引擎
+ ├─ 音乐 bus ──────────┐
+ ├─ 人声 bus ──────────┼──► 音箱／耳机（完全不变）
+ └─ 音效 bus ──────────┘
+        │
+        └──► HapticBus ──► 声音转触觉 ──► 手柄
+```
+
+你听到的跟原本一模一样，手上只感受到该感受的。
+
+## 整体组成
+
+| 部分 | 做什么 | 谁维护 |
+|---|---|---|
+| **主程序** | 常驻背景，把声音转成触觉、驱动手柄、管理与更新 MOD | 上游 |
+| **引擎转接器** | 接进一整类游戏（Wwise、FMOD、Unreal、Unity），列出 bus 和事件，捕获指定的音频 | 上游＋核心贡献者 |
+| **游戏 MOD** | 每款游戏一份小小的**数据文件**：哪些 bus／事件送进手柄、强度多少 | **所有人** —— 见 [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
+| **输出端** | 负责跟各家手柄沟通 | 上游＋贡献者 |
+| **Mod Studio** | 游戏运行时即时列出所有 bus 和事件，可以试听、试震，一键导出 MOD | 上游 |
+
+大部分 MOD 都是**纯数据**：没有代码、没有 DLL。审核起来安全，游戏改版时也容易更新。
+
+详细架构：[docs/architecture.md](docs/architecture.md)
+
+## 支持的手柄（规划中）
+
+| 等级 | 手柄 | 效果 |
+|---|---|---|
+| 音圈／HD 触觉 | 飞智八爪鱼 6 系列、Sony DualSense / DualSense Edge | 用音效信号驱动完整细节的触觉 |
+| 转子马达 | 任何 XInput 手柄（Xbox 及兼容手柄） | 由音效驱动的震动 —— BGM 和对话不会再让手柄乱震 |
+
+希望支持你的手柄？请开一个[手柄支持请求](../../issues/new/choose)。
+
+## 游戏引擎（规划中）
+
+Wwise · FMOD · Unreal Engine（通过 UE4SS）· Unity（通过 BepInEx / MelonLoader）
+
+## MOD 等级
+
+| 等级 | 内容 |
+|---|---|
+| **Lv1** | 排除音乐和人声，其他交给通用的声音转触觉 |
+| **Lv2** | 把特定 bus／事件分配给特定致动器（例如枪声 → 右扳机） |
+| **Lv3** | 针对特定事件手工调校的触觉效果 |
+
+用 Mod Studio 做 Lv1 很快，所以大多数游戏都能很快有人适配。
+
+## 反作弊
+
+游戏的反作弊在运作时，HapticBus **不会注入**。带有内核级反作弊的在线游戏不在支持范围内。详见 [docs/anticheat-policy.md](docs/anticheat-policy.md)。
+
+## 参与贡献
+
+- 帮你玩的游戏做 MOD → [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods)
+- 开发主程序、引擎转接器或手柄支持 → [CONTRIBUTING.md](CONTRIBUTING.md)
+- 开发计划 → [ROADMAP.md](ROADMAP.md)
+
+## 声明
+
+HapticBus 是独立的非官方项目，与飞智（Flydigi）、Sony Interactive Entertainment、Microsoft、Audiokinetic、Firelight Technologies、Epic Games、Unity Technologies 以及任何游戏发行商均无关联，也未获其背书或赞助。所有商标皆属各自的拥有者，这里仅用于说明兼容性。
+
+MOD 一律不包含游戏的音频或其他游戏素材。
+
+## 授权
+
+主程序与引擎转接器：[GPL-3.0](LICENSE)。[hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) 里的 MOD：CC0-1.0。
