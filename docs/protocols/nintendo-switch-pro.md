@@ -52,6 +52,22 @@ Silence is `00 01 40 40`. Amplitude for each step (within 0.3 % of the published
 | 16–31 | 2^(i/16) / 17 |
 | 32–100 | 2^(i/32) / 8.7 |
 
+### Two or three steps in one packet
+
+The four bytes of a side can also carry two or three steps instead of one, which allows much shorter hits than one step per packet. Read them as a little-endian 32-bit number; the top two bits select the layout 📄:
+
+| Top two bits | Content |
+|---|---|
+| 0 | No new data |
+| 1 | One step (the format above), or three steps of which the first has a single 7-bit value |
+| 2 | Two steps |
+| 3 | Three steps, all made of 5-bit codes |
+
+- Packets with three 5-bit steps make the controller vibrate over Bluetooth 🎮. USB is untested.
+- Each step probably lasts about 5 ms ❓. We have not measured this.
+- A 5-bit code that sets an amplitude keeps the frequency of the step before it. Code 0 silences the band and resets it to 160 Hz (low) or 320 Hz (high) 📄. So after a one-step packet with another frequency, three-step packets keep that frequency until a code 0 arrives. Switching between the two layouts is untested.
+- Some codes change the previous value instead of setting one. Avoid them: after a lost packet, the controller and the host no longer agree on the strength.
+
 ## Timing 🎮
 
 Measured with the controller's own motion sensor.
@@ -85,15 +101,26 @@ The response is a narrow peak at 160–165 Hz. It stays above half strength from
 ## Safety
 
 - Step 100 (amplitude 1.0) is the documented safe maximum per band 📄. Values above it fit in the report but can damage the actuators.
-- We tested up to 0.3 only. The prototype limits the two bands of one side to 0.5 in total. That number is our own cautious choice, not a measured limit of the motors.
+- In the three-step layout, 5-bit code 1 means amplitude 1.0 📄. Decode every step and check it before sending.
+- The prototype limits the two bands of one side **in total**. These limits are our own cautious choice, not measured limits of the motors:
+
+| Use | Limit | Tried on hardware 🎮 |
+|---|---|---|
+| Continuous vibration | 0.5 | Up to 0.3. 0.5 was only tried in pulses of 10–20 ms, over Bluetooth |
+| Impacts, at most 60 ms in a row | 0.71 | A few pulses of 10–20 ms, over Bluetooth, without a disconnect or other problem |
+
+The effect of long use on the motors has not been tested.
 
 ## Open questions
 
-1. The useful range of the high band. It was only tried alone at 450 and 640 Hz, with a faint reading over USB and almost none over Bluetooth. The sensor samples every 5 ms and cannot see high frequencies well, so this does not mean the motor was still ❓.
-2. How it feels in the hand, and how stable it is over long sessions.
+1. The useful range of the high band. With the sensor, it was only tried alone at 450 and 640 Hz, with a faint reading over USB and almost none over Bluetooth. The sensor samples every 5 ms and cannot see high frequencies well, so this does not mean the motor was still ❓. One tester could feel 250, 320 and 400 Hz at amplitude 0.3 over Bluetooth 🎮.
+2. Continuous vibration above 0.3, and stability over long sessions.
+3. The three-step layout: USB, the real length of a step, and switching between layouts.
 
 ## Sources
 
 - [dekuNukem/Nintendo_Switch_Reverse_Engineering](https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering)
 - [SDL `SDL_hidapi_switch.c`](https://github.com/libsdl-org/SDL/blob/main/src/joystick/hidapi/SDL_hidapi_switch.c)
+- [switchbrew: Joy-Con](https://switchbrew.org/wiki/Joy-Con) (layouts with two or three steps)
+- [MissionControl `switch_hd_rumble_decoder.cpp`](https://github.com/ndeadly/MissionControl/blob/master/mc_mitm/source/controllers/switch_hd_rumble_decoder.cpp) (meaning of the 5-bit codes). GPL-2.0 only, so its code cannot be copied into HapticBus, which is GPL-3.0
 - [Linux `hid-nintendo.c`](https://github.com/torvalds/linux/blob/master/drivers/hid/hid-nintendo.c)
