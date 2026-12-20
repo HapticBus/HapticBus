@@ -39,7 +39,7 @@ Each adapter:
 
 ### Ring buffer
 
-Lock-free single-producer / single-consumer shared memory, one channel per actuator group, fixed sample rate (target 48 kHz float). Latency target: **under 20 ms** from game audio to actuator.
+Lock-free single-producer / single-consumer shared memory, one channel per actuator group, fixed sample rate (target 48 kHz float). Latency target: **under 20 ms** of processing, from the adapter writing a sound to the host sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller.
 
 ### Host app
 
