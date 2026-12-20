@@ -57,7 +57,7 @@ Keep music and voice out, send everything else:
 | `engine.loader` | | `proxy-dll`, `ue4ss`, `bepinex`, `melonloader` |
 | `routing` | ✅ | Which audio reaches the controller |
 | `mapping` | Lv2+ ✅ | Which audio goes to which actuator |
-| `outputs` | | Gains and optional band limits |
+| `outputs` | | Gains, and optional [analysis](#analysis) settings |
 
 ## Routing
 
@@ -98,6 +98,50 @@ Abstract actuators: `gripLeft`, `gripRight`, `triggerLeft`, `triggerRight`. Gain
 Each output backend maps actuators onto its hardware. On XInput pads, for example, grips become the low/high-frequency motors and triggers become impulse triggers where available, or fold into the grips.
 
 On controllers without trigger actuators (e.g. Nintendo Switch Pro Controller and Switch 2 Pro Controller), trigger output is folded into the grip on the same side: `triggerLeft` into `gripLeft`, `triggerRight` into `gripRight`.
+
+## Analysis
+
+`outputs.analysis` tunes how sound is turned into haptics. Everything is optional; leave it out and the defaults are used.
+
+> The host app does not implement any `analysis` field yet. The format is defined first so that mods and tools can agree on it.
+
+| Field | Range | Default | Meaning |
+|---|---|---|---|
+| `envelope.attackMs` | 1–50 | 5 | How fast the strength rises |
+| `envelope.releaseMs` | 10–500 | 80 | How fast it falls |
+| `gate.thresholdDb` | -80–0 | -50 | Anything quieter gives no haptics; keeps ambient noise out |
+| `compressor.thresholdDb` | -60–0 | -24 | Level above which loud sounds are evened out |
+| `compressor.ratio` | 1–20 | 3 | How strongly they are evened out |
+| `curve.gamma` | 0.3–3 | 1 | Strength curve; 1 is linear |
+| `frequency.analysisBandHz` | `[min, max]`, 20–20000 | `[20, 8000]` | Audio frequencies that are analysed |
+| `frequency.crossoverHz` | 40–400 | 120 | Split between the low and high bands |
+| `frequency.tactileRangeHz` | `[min, max]`, 20–1000 | `[40, 320]` | Vibration frequencies to aim for |
+| `emphasis.enabled` | `true` / `false` | `true` | Add a short pulse on sudden sounds such as gunshots |
+| `emphasis.sensitivity` | 0–1 | 0.5 | How easily a pulse is triggered |
+| `emphasis.strength` | 0–2 | 1 | How strong the pulse is |
+| `emphasis.minIntervalMs` | 10–500 | 40 | Shortest time between two pulses |
+
+In every `[min, max]` pair, `min` must be lower than `max`. If `crossoverHz` lies outside `analysisBandHz`, only one of the two bands carries any signal. That is allowed, for example to use high frequencies only, but the validator warns about it in case it was not intended.
+
+A `mapping` entry can carry its own `analysis`. Write **only the fields you want to change**; the rest keep the values from `outputs.analysis`. A `[min, max]` pair is replaced as a whole.
+
+```json
+"mapping": [
+  {
+    "target": { "kind": "bus", "name": "Weapons" },
+    "outputs": { "triggerRight": 1.2 },
+    "analysis": { "emphasis": { "strength": 1.5 } }
+  }
+],
+"outputs": {
+  "analysis": {
+    "gate": { "thresholdDb": -45 },
+    "frequency": { "analysisBandHz": [30, 6000] }
+  }
+}
+```
+
+Here `Weapons` uses a stronger pulse and still gets the -45 dB gate and the 30–6000 Hz band.
 
 ## Levels
 
