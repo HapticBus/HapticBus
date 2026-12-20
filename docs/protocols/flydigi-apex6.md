@@ -61,6 +61,10 @@ Strength and feel are set in the vendor's own app. On this path HapticBus passes
 
 The real-time voice-coil stream is produced by that program and is **not yet documented**.
 
+## Latency
+
+Not measured yet. See [the comparison with other controllers](README.md#latency).
+
 ## Open questions
 
 1. Is the real-time stream raw waveform or parameters? Which cmd, what rate?

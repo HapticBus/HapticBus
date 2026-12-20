@@ -62,7 +62,7 @@ value = hi_freq | hi_amp << 10 | lo_freq << 20 | lo_amp << 30     (5 bytes, litt
 | Latency, median (upper bound) | 48 ms |
 | Keeps vibrating after the last packet | Less than 0.1 s (one test) |
 
-Latency was measured with a Switch Pro Controller resting on top, so it also includes the contact between the two. Three of 30 pulses were not detected.
+Latency was measured with a Switch Pro Controller resting on top, so it also includes the contact between the two. Three of 30 pulses were not detected. It does not include HapticBus itself; see [the comparison](README.md#latency).
 
 ## What this means for a backend
 

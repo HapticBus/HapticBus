@@ -43,7 +43,7 @@ Lock-free single-producer / single-consumer shared memory, fixed sample rate (ta
 
 > This is the design we are working towards. The current prototype sends a single stereo mix of all sound effects.
 
-Latency target: **under 20 ms** of processing, from the adapter writing a sound to the host sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller.
+Latency target: **under 20 ms** of processing, from the adapter writing a sound to the host sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller. See [latency by controller](protocols/README.md#latency).
 
 ### Host app
 

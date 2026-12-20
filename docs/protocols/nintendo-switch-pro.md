@@ -63,7 +63,7 @@ Measured with the controller's own motion sensor.
 | Latency, median (upper bound) | 60 ms | 44 ms |
 | Keeps vibrating after the last packet | 1.2–1.4 s | 1.2 s |
 
-- Latency runs from sending the report to seeing the vibration in the sensor data. It includes the sensor and the trip back, so the motor starts earlier than this.
+- Latency runs from sending the report to seeing the vibration in the sensor data. It includes the sensor and the trip back, so the motor starts earlier than this. It does not include HapticBus itself; see [the comparison](README.md#latency).
 - Each Bluetooth interval was tested for 6 seconds. Long sessions are untested.
 - At intervals of 20 ms and below, some single-packet pulses were not detected. A short pulse should span at least two packets.
 
