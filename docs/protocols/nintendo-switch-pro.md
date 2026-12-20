@@ -1,6 +1,6 @@
 # Nintendo Switch Pro Controller — HD Rumble notes
 
-The encoding and setup come from community documentation and open-source drivers (see [Sources](#sources)). The measurements were made on **one controller** at low strength, on Windows 11.
+The encoding and setup come from community documentation and open-source drivers (see [Sources](#sources)). The measurements were made on **one controller**, mostly at low strength, on Windows 11.
 
 🎮 = confirmed on hardware · 📄 = from the sources, not measured by us · ❓ = inferred
 
@@ -65,7 +65,7 @@ The four bytes of a side can also carry two or three steps instead of one, which
 
 - Packets with three 5-bit steps make the controller vibrate over Bluetooth 🎮. USB is untested.
 - Each step probably lasts about 5 ms ❓. We have not measured this.
-- A 5-bit code that sets an amplitude keeps the frequency of the step before it. Code 0 silences the band and resets it to 160 Hz (low) or 320 Hz (high) 📄. So after a one-step packet with another frequency, three-step packets keep that frequency until a code 0 arrives. Switching between the two layouts is untested.
+- A 5-bit code that sets an amplitude keeps the frequency of the step before it. Code 0 silences the band and resets it to 160 Hz (low) or 320 Hz (high) 📄. So after a one-step packet with another frequency, three-step packets should keep that frequency until a code 0 arrives; we have not confirmed this ❓. With one more one-step packet at 160 and 320 Hz in between, the change to three steps felt smooth to one tester, at low strength over Bluetooth 🎮.
 - Some codes change the previous value instead of setting one. Avoid them: after a lost packet, the controller and the host no longer agree on the strength.
 
 ## Timing 🎮
@@ -102,20 +102,25 @@ The response is a narrow peak at 160–165 Hz. It stays above half strength from
 
 - Step 100 (amplitude 1.0) is the documented safe maximum per band 📄. Values above it fit in the report but can damage the actuators.
 - In the three-step layout, 5-bit code 1 means amplitude 1.0 📄. Decode every step and check it before sending.
-- The prototype limits the two bands of one side **in total**. These limits are our own cautious choice, not measured limits of the motors:
+- The sources give this maximum for one band. They do not say whether both bands may reach it at the same time, but SDL sends both at 1.0 when a game asks for full strength 📄.
+- The host app uses the same limit: 1.0 per band, for the game's own rumble, for sound effects, and for both added up.
 
-| Use | Limit | Tried on hardware 🎮 |
-|---|---|---|
-| Continuous vibration | 0.5 | Up to 0.3. 0.5 was only tried in pulses of 10–20 ms, over Bluetooth |
-| Impacts, at most 60 ms in a row | 0.71 | A few pulses of 10–20 ms, over Bluetooth, without a disconnect or other problem |
+Our own tests have not had both bands at 1.0 yet:
+
+| Length | Strongest we have sent, both bands of one side in total 🎮 |
+|---|---|
+| Up to 0.3 seconds | 1.7; a few pulses over Bluetooth, without a disconnect or other problem |
+| Longer | 0.3 |
+
+With both bands at 150 Hz and the controller on a table, the shaking grows with the strength up to a total of about 1.0, and hardly at all above 1.4 🎮. Steam, sending a game's own rumble at its strongest setting, shook the controller slightly more than our 1.7, also at about 150 Hz 🎮. So its total could be anything from about 1.4 up to 2.0 ❓.
 
 The effect of long use on the motors has not been tested.
 
 ## Open questions
 
 1. The useful range of the high band. With the sensor, it was only tried alone at 450 and 640 Hz, with a faint reading over USB and almost none over Bluetooth. The sensor samples every 5 ms and cannot see high frequencies well, so this does not mean the motor was still ❓. One tester could feel 250, 320 and 400 Hz at amplitude 0.3 over Bluetooth 🎮.
-2. Continuous vibration above 0.3, and stability over long sessions.
-3. The three-step layout: USB, the real length of a step, and switching between layouts.
+2. Both bands at 1.0, strong vibration for longer than 0.3 seconds, and stability over long sessions.
+3. The three-step layout: USB, the real length of a step, and whether it keeps the frequency of the packet before.
 
 ## Sources
 

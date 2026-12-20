@@ -33,15 +33,15 @@ The 30 ms are a compromise: longer than one stroke of an engine at 35 Hz and abo
 
 Haptics from sound effects are laid **over** the rumble that the game already sends; they do not replace it. The rules below exist in the host app and are tested by calculation only. Reading the game's rumble is not implemented yet.
 
-The game's large motor becomes the low band and its small motor the high band, at fixed frequencies to begin with: 160 and 320 Hz. Both layers are combined just before the controller's format. The settings are [`outputs.blend`](mod-format.md#blend) of a mod:
+The game's large motor becomes the low band and its small motor the high band. Both layers are combined just before the controller's format. The settings are [`outputs.blend`](mod-format.md#blend) of a mod:
 
 1. The game's layer is multiplied by `nativeGain`, up to full strength.
 2. The sound layer is multiplied by `audioGain`, and turned down by up to `duckDb` while the stronger of the game's two motors is at full strength. This keeps the two from blurring.
-3. `mix` adds them. When the sum comes near the controller's limit, the sound layer is turned down gradually, so that it never needs more than the room the game's layer leaves. `max` takes the stronger one in each band. `nativeOnly` and `audioOnly` are for comparison.
+3. `mix` adds them. When a band comes near the controller's limit, the sound layer is turned down gradually, so that it never needs more than the room the game's layer leaves. `max` takes the stronger one in each band. `nativeOnly` and `audioOnly` are for comparison.
 
 A common limiter over the sum would also turn down the game's own rumble. Here only the sound layer gives way, so with `mix` and `max` the result is never weaker than the game's layer alone, also after rounding to the steps of the controller's format. The price: while the game rumbles at full strength, sounds add little or nothing.
 
-Not settled yet: "full strength" here is our own limit for the controller, which may be below what the game reaches without HapticBus.
+Full strength of the game's layer means what the player gets without HapticBus. It is not turned down to a limit of ours.
 
 Where a band can only have one frequency, it lies between those of the two layers, nearer to the stronger one.
 
@@ -54,7 +54,11 @@ Every output applies its own limits last, after all settings of the mod and the 
 - *Crisp* puts three steps into each packet, about 5 ms each (estimated, not measured). Hits are short and hard, but this style leaves the bands at 160 and 320 Hz, so the pitch is lost. On a hit it plays 5 ms high, 10 ms low, then up to three weaker bounces; this shape was chosen by feel, for metal on metal.
 - *Pitch* sends one frequency and strength per band. A hit lasts two packets. If several frames fall into one packet, the strongest wins, because an average would hide short hits. The low band is moved to 157–168 Hz, where the controller responds best, and the high band to 250–400 Hz.
 
-Both bands of one side together never exceed 0.5, or 0.71 for at most 15 ms at the start of a hit in the crisp style. The part above 0.5 has to be saved up by quieter moments before it, so that the mean square stays within that of a steady 0.5, also while the game itself rumbles. These limits are our own.
+The game's own rumble is sent as [SDL](https://github.com/libsdl-org/SDL/blob/main/src/joystick/hidapi/SDL_hidapi_switch.c) does it: 150 Hz in both bands, the same on both sides, amplitude 1.0 per band at full strength. Steam probably does the same: at a game's strongest setting, the controller's motion sensor showed about 150 Hz, and slightly more shaking than a total of 1.7 from us. The exact total is unknown, because above about 1.4 the controller hardly shakes more.
+
+Sound may become just as strong, and no band ever goes above 1.0, also with both layers added. 1.0 is the highest that the community's notes call safe for one band; they do not say whether both may reach it at once. It is not an official number, long use has not been tested, and [our own tests](protocols/nintendo-switch-pro.md#safety) have not had both bands at 1.0 yet. In the crisp style, lasting sounds on their own stay at or below 0.8 in the low band and 0.4 in the high one, unless `audioGain` is above 1. Only hits reach 1.0.
+
+While the game rumbles, the crisp style also sends normal packets, with one frequency and strength per band. According to the community's notes, the three steps keep the frequency of the packet before, so a hit would play at 150 Hz and lose its hard start. Instead, a hit puts the high band at 320 Hz for two packets, about 30 ms, while the low band goes on as the game wants it. In a blind comparison over a strong steady rumble, one tester picked this in all three rounds, and never a hit of a single packet. Over a game's rumble at full strength it has not been tried. A hit that is weaker than the game's rumble keeps the frequency between the two, so that faint sounds do not turn into hard knocks. After the game's rumble ends, one more normal packet puts the bands back to 160 and 320 Hz. At low strength, that change of format felt smooth to the same tester.
 
 ## Delay
 
