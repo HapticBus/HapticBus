@@ -105,11 +105,11 @@ The response is a narrow peak at 160–165 Hz. It stays above half strength from
 - The sources give this maximum for one band. They do not say whether both bands may reach it at the same time, but SDL sends both at 1.0 when a game asks for full strength 📄.
 - The host app uses the same limit: 1.0 per band, for the game's own rumble, for sound effects, and for both added up.
 
-Our own tests have not had both bands at 1.0 yet:
+Our own tests have had both bands at 1.0 only in a few short pulses:
 
 | Length | Strongest we have sent, both bands of one side in total 🎮 |
 |---|---|
-| Up to 0.3 seconds | 1.7; a few pulses over Bluetooth, without a disconnect or other problem |
+| Up to 0.3 seconds | 2.0; five pulses over Bluetooth, without a disconnect, noise or noticeable heat |
 | Longer | 0.3 |
 
 With both bands at 150 Hz and the controller on a table, the shaking grows with the strength up to a total of about 1.0, and hardly at all above 1.4 🎮. Steam, sending a game's own rumble at its strongest setting, shook the controller slightly more than our 1.7, also at about 150 Hz 🎮. So its total could be anything from about 1.4 up to 2.0 ❓.
@@ -119,7 +119,7 @@ The effect of long use on the motors has not been tested.
 ## Open questions
 
 1. The useful range of the high band. With the sensor, it was only tried alone at 450 and 640 Hz, with a faint reading over USB and almost none over Bluetooth. The sensor samples every 5 ms and cannot see high frequencies well, so this does not mean the motor was still ❓. One tester could feel 250, 320 and 400 Hz at amplitude 0.3 over Bluetooth 🎮.
-2. Both bands at 1.0, strong vibration for longer than 0.3 seconds, and stability over long sessions.
+2. Strong vibration for longer than 0.3 seconds, and stability over long sessions.
 3. The three-step layout: USB, the real length of a step, and whether it keeps the frequency of the packet before.
 
 ## Sources
