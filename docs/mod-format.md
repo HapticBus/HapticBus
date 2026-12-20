@@ -5,10 +5,11 @@ A mod is one folder in [hapticbus-mods](https://github.com/HapticBus/hapticbus-m
 ```
 mods/<id>/
   mod.json      required — validated against schema/mod.schema.json
+  sounds.tsv    sound-list mods only — see below
   README.md     optional — notes for players (known issues, recommended settings)
 ```
 
-Mods are **pure data**. They never contain code, DLLs, or game assets (audio, textures, text).
+Mods are **pure data**. They never contain code, DLLs, or game assets (audio, textures, or in-game text such as dialogue and descriptions). File names, hashes, lengths and categories of sounds are metadata, not assets.
 
 ## Minimal Lv1 example
 
@@ -55,7 +56,9 @@ Keep music and voice out, send everything else:
 | `game.antiCheat` | ✅ | Anti-cheat type, and whether it can be launched without it. See [anticheat-policy.md](anticheat-policy.md) |
 | `engine.type` | ✅ | `wwise`, `fmod`, `unreal`, `unity`, `other` |
 | `engine.loader` | | `proxy-dll`, `ue4ss`, `bepinex`, `melonloader` |
-| `routing` | ✅ | Which audio reaches the controller |
+| `engine.adapter` | | ID of an official adapter, for games that need a specific one. Only `xaudio2-soundlist` for now |
+| `routing` | ✅, except in sound-list mods | Which audio reaches the controller |
+| `sounds` | Sound-list mods ✅ | Replaces `routing`; see [Sound-list mods](#sound-list-mods) |
 | `mapping` | Lv2+ ✅ | Which audio goes to which actuator |
 | `outputs` | | Gains, and optional [analysis](#analysis) settings |
 
@@ -82,6 +85,43 @@ Match by **`name`** (exact, or glob with `*` and `?`, case-sensitive) **or** by 
 
 - Shipped Wwise games often strip names. Use the **ShortID** (32-bit integer) that Mod Studio shows.
 - FMOD without a strings bank: use the **GUID** `{xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}`.
+
+## Sound-list mods
+
+Some games have no bus or event names to filter by, for example games that use XAudio2 directly. Their mods list the sounds one by one instead.
+
+> The host app has not been released yet, so this format cannot be used yet. The tool that makes the lists is not released either.
+
+```json
+"engine": { "type": "other", "loader": "proxy-dll", "adapter": "xaudio2-soundlist" },
+"sounds": { "file": "sounds.tsv", "send": ["sfx", "footstep", "ui", "ambience", "other"] }
+```
+
+- With the `xaudio2-soundlist` adapter, `sounds` is required and `routing` is not allowed. In every other mod it is the other way round.
+- `sounds.file` is always `sounds.tsv`.
+- `sounds.send` lists the categories that reach the controller: at least one, none twice. To remove only music and voice, list all five shown above, not just `sfx`.
+- These mods must be `level: 1` for now, because a `mapping` target cannot name a category yet.
+
+### sounds.tsv
+
+UTF-8 without BOM, columns separated by tabs, at least one sound, 5 MB at most. The first line is always the header:
+
+```
+bytes	hash	category	name
+48000	00000000000000a1	sfx	example_hit
+12000	00000000000000b1	footstep	example_step_stone
+```
+
+| Column | Rule |
+|---|---|
+| `bytes` | Size of the sound data in bytes, from 1 to 4294967295 |
+| `hash` | Fingerprint of the start of the sound: 16 lowercase hexadecimal characters. `cbf29ce484222325` is not allowed; it means that no fingerprint could be made because the sound starts with silence |
+| `category` | `sfx`, `footstep`, `ui`, `ambience`, `other`, `music` or `voice` |
+| `name` | The game's internal file name, 1 to 128 characters, no control characters. Only for people to read; not used for matching |
+
+- A sound is recognised by `bytes` **and** `hash` together, so that pair must be unique. Different sounds can share a hash.
+- Sounds that are not in the list are never sent, so music and voice do not have to be listed.
+- The validator warns when `send` includes `music` or `voice`, or a category that no sound in the list has.
 
 ## Mapping (Lv2+)
 
@@ -147,7 +187,7 @@ Here `Weapons` uses a stronger pulse and still gets the -45 dB gate and the 30�
 
 | Level | Requirement |
 |---|---|
-| Lv1 | `routing` only |
+| Lv1 | `routing` only, or `sounds` in a sound-list mod |
 | Lv2 | `routing` + at least one `mapping` entry |
 | Lv3 | Lv2 + hand-tuned effects (asset format to be defined in schema v2) |
 
