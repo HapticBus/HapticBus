@@ -1,12 +1,14 @@
 # Haptics engine
 
-How HapticBus turns sound effects into vibration on controllers that do not do it themselves. The game has already told us which sounds are effects, so nothing has to be recognised here: this is signal processing only.
+The base that all controllers share: it decides which haptic features a sound gets. A [controller engine](architecture.md#controller-engines) for each kind of controller builds on it. The game has already told us which sounds are effects, so nothing has to be recognised here: this is signal processing only.
 
-Status: a first version exists in the host app, which is not published yet. It has only been tested with synthetic sounds and does not drive a controller yet.
+Status: a first version exists in the host app, which is not published yet. It has been used in one game, with a Switch Pro Controller. The [delay](#delay) below was calculated with synthetic sounds.
+
+The Flydigi Apex 6 has an [empty controller engine](architecture.md#flydigi-apex-6-an-empty-controller-engine): it gets the sounds before this step, so nothing on this page applies to it.
 
 ## Overview
 
-One engine runs per actuator (for example the left and the right grip). It takes 48 kHz audio and gives one **haptic frame** every 5 ms. A frame does not depend on the controller; an output for each controller turns frames into its own format.
+One engine runs per actuator (for example the left and the right grip). It takes 48 kHz audio and gives one **haptic frame** every 5 ms. A frame does not depend on the controller; the controller engines turn frames into each controller's own format.
 
 | Field of a frame | Meaning |
 |---|---|
@@ -47,7 +49,7 @@ Where a band can only have one frequency, it lies between those of the two layer
 
 ## From frames to a controller
 
-Every output applies its own limits last, after all settings of the mod and the player.
+Every controller engine applies its own limits last, after all settings of the mod and the player.
 
 **Switch Pro Controller** ([protocol notes](protocols/nintendo-switch-pro.md)). Two styles:
 

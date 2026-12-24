@@ -93,7 +93,7 @@ Amplitude 0.3 over USB, strongest reading = 100 %. One 0.3-second reading per fr
 
 The response is a narrow peak at 160–165 Hz. It stays above half strength from roughly 145 to 190 Hz, and drops to about a quarter at 120 Hz. Fewer points were measured over Bluetooth; they also peak at 160 Hz. The sensor reads too low around 200 Hz.
 
-## What this means for a backend
+## What this means for a controller engine
 
 - **Always send silence explicitly.** If the host stops or crashes, the controller keeps vibrating for more than a second.
 - **Move low sounds up, and compensate the strength.** Much of an explosion's energy sits at 35–105 Hz, where the controller hardly responds, so sending it at its original frequency is barely detectable 🎮. Limiting the frequency range is not enough: the same amplitude differs several times in strength between 120 and 165 Hz.

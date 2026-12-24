@@ -29,7 +29,7 @@ Send these on the bulk endpoint of interface 1, in order, and read the reply aft
 
 Before setup there are no input reports. Afterwards report `0x09` arrives every 4 ms.
 
-**Use an allowlist.** The same endpoint also accepts commands that write or erase flash (`0x02`), update firmware (`0x0D`) and change Bluetooth pairing (`0x15`) 📄. A rumble backend never needs them.
+**Use an allowlist.** The same endpoint also accepts commands that write or erase flash (`0x02`), update firmware (`0x0D`) and change Bluetooth pairing (`0x15`) 📄. A controller engine never needs them.
 
 ## Rumble report
 
@@ -64,7 +64,7 @@ value = hi_freq | hi_amp << 10 | lo_freq << 20 | lo_amp << 30     (5 bytes, litt
 
 Latency was measured with a Switch Pro Controller resting on top, so it also includes the contact between the two. Three of 30 pulses were not detected. It does not include HapticBus itself; see [the comparison](README.md#latency).
 
-## What this means for a backend
+## What this means for a controller engine
 
 **Keep resending.** Vibration stops almost at once when packets stop, unlike the first Switch Pro Controller, which keeps going for over a second.
 

@@ -2,18 +2,19 @@
 
 ```
 src/
-  host/            host app: mod manager, haptics engine, ring buffer, anti-cheat guard, UI
+  host/            host app: mods, controller check, ring buffer, anti-cheat guard, UI
+  haptics/         haptics engine: the base that all controllers share
   adapters/
     wwise/         proxy-DLL adapter for Wwise games
     fmod/          proxy-DLL adapter for FMOD games
     unreal/        UE4SS mod: submix buffer listener
     unity/         BepInEx / MelonLoader plugin
-  outputs/
-    flydigi-apex6/ Flydigi Apex 6 series backend
-    dualsense/     Sony DualSense backend
-    switch-pro/    Nintendo Switch Pro Controller backend (HD Rumble)
-    switch2-pro/   Nintendo Switch 2 Pro Controller backend (HD Rumble 2)
-    xinput/        generic rumble backend
+  controllers/     controller engines
+    flydigi-apex6/ Flydigi Apex 6 series: empty, hands the sounds to Flydigi's engine
+    dualsense/     Sony DualSense
+    switch-pro/    Nintendo Switch Pro Controller (HD Rumble)
+    switch2-pro/   Nintendo Switch 2 Pro Controller (HD Rumble 2)
+    xinput/        any controller with rumble motors
   shared/          ring-buffer layout and mod-format types shared by host and adapters
 tools/
   mod-studio/      live bus/event browser and mod exporter

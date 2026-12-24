@@ -57,7 +57,7 @@ Audio-to-haptics runs in a local native program, not in the controller or the we
 - Without one, it falls back to the whole system mix of the default output device, music included.
 - Only one client controls the controller at a time. An open configurator page can make the engine stop its output.
 
-Strength and feel are set in the vendor's own app. On this path HapticBus passes the sound effects on at the game's own volume and adds no tuning of its own.
+HapticBus uses this engine. Its own [controller engine for the Apex 6 is empty](../architecture.md#flydigi-apex-6-an-empty-controller-engine): it passes the sound effects on at the game's own volume and adds no tuning of its own. Strength and feel are set in the vendor's own app.
 
 The real-time voice-coil stream is produced by that program and is **not yet documented**.
 

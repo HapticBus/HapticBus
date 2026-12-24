@@ -1,5 +1,5 @@
 name: Bug report / 問題回報
-description: Something in the host app, an adapter or a backend doesn't work
+description: Something in the host app, an adapter or a controller engine doesn't work
 labels: ["bug"]
 body:
   - type: input

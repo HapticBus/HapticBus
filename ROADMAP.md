@@ -15,8 +15,8 @@
 ## Phase 1 — Minimum viable product (first public announcement)
 
 - [ ] Host app: ring buffer, haptics engine, mod manager, anti-cheat guard
-- [ ] First output backend: Flydigi Apex 6 Pro, through the vendor engine (works in a prototype; not part of the host app yet)
-- [ ] Second output backend: Nintendo Switch Pro Controller, the first one where HapticBus does the audio-to-haptics step itself
+- [ ] Flydigi Apex 6 Pro: hand the sound effects to Flydigi's engine, so its controller engine stays empty (works in one game; not released yet)
+- [ ] Controller engine for the Nintendo Switch Pro Controller, built on the shared haptics engine (first version used in one game; not released yet)
 - [ ] One engine adapter (Unreal or Wwise)
 - [ ] 2–3 Lv1 mods for popular games
 - [ ] Mod repository CI and index
@@ -24,7 +24,7 @@
 ## Phase 2 — Community
 
 - [ ] Mod Studio
-- [ ] Output backends: DualSense, XInput, Nintendo Switch 2 Pro Controller
+- [ ] Controller engines: DualSense, XInput, Nintendo Switch 2 Pro Controller
 - [ ] Second engine adapter
 - [ ] Translations of the host app
 

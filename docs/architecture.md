@@ -1,28 +1,51 @@
 # Architecture
 
+HapticBus has four parts. They are the same for every controller:
+
+| Part | What it does |
+|---|---|
+| **Host app** | Installs mods, recognises the controller and asks the player to confirm it, shows guidance and warnings |
+| **Engine adapters** | Inside the game: take out the sounds that the mod lists. One per audio engine |
+| **Haptics engine** | The base that all controllers share: which sound gets which haptic features |
+| **Controller engines** | One per kind of controller: fine-tune what comes from the base, turn it into the controller's own format, and keep it below the maximum strength |
+
+A [mod](mod-format.md) is data only: a list of the sounds that vibrate. The same mod serves all controllers.
+
 ```
-┌──────────────────────── game process ────────────────────────┐
-│  audio engine (Wwise / FMOD / Unreal / Unity)                 │
+┌──────────────────────── game process ─────────────────────────┐
+│  audio engine (Wwise / FMOD / Unreal / Unity / …)             │
 │     buses ──► normal output ──► speakers / headphones         │
 │       │                                                       │
-│       └─ engine adapter: taps only the routed buses/events    │
-│              │  (plus a live list of all buses/events,        │
-│              │   used by Mod Studio)                          │
+│       └─ engine adapter: takes only the sounds the mod lists  │
 └──────────────┼────────────────────────────────────────────────┘
-               │ shared-memory ring buffer (one stereo set per sound category)
-┌──────────────▼──────────── host app ──────────────────────────┐
-│  mod manager ── picks the mod for the running game            │
-│  haptics engine ── audio → haptic signal (per actuator)       │
-│  output backend ── Flydigi Apex 6 / DualSense / XInput / …    │
-│  coexistence ── takes or yields control of the controller     │
-└───────────────────────────────────────────────────────────────┘
+               │ shared-memory ring buffer
+┌──────────────▼───────── HapticBus program ────────────────────┐
+│  host app ── mods, controller check, guidance and warnings    │
+│                                                               │
+│  haptics engine ── audio → haptic features (shared base)      │
+│       │                                                       │
+│  controller engine ── one per kind of controller:             │
+│       fine-tuning, the controller's format, maximum strength  │
+└───────┼───────────────────────────────────────────────────────┘
+        ▼
+   controller
 ```
+
+## What exists so far
+
+Nothing has been released yet. This is what works in our own builds:
+
+| Controller | Controller engine |
+|---|---|
+| Nintendo Switch Pro Controller | First version, used in one game over USB |
+| Flydigi Apex 6 series | [Empty](#flydigi-apex-6-an-empty-controller-engine): Flydigi's own engine makes the haptics. Used in one game, on an Apex 6 Pro |
+| Sony DualSense, XInput controllers, Nintendo Switch 2 Pro Controller | Planned |
 
 ## Components
 
 ### Engine adapters
 
-One adapter per audio engine family, shipped and signed by upstream. Mods never ship code.
+One adapter per audio engine family. Mods never ship code: the adapters come from this project, and only upstream compiles them.
 
 | Engine | Approach | Loader |
 |---|---|---|
@@ -39,27 +62,60 @@ Each adapter:
 
 ### Ring buffer
 
-Lock-free single-producer / single-consumer shared memory, fixed sample rate (target 48 kHz float). It carries one stereo set per sound category: up to 8 sets, each tagged with the category ID from the mod. Which motor a set ends up on is decided entirely by the host app, for the controller in use.
+Lock-free single-producer / single-consumer shared memory, fixed sample rate (target 48 kHz float). It carries one stereo set per sound category: up to 8 sets, each tagged with the category ID from the mod. Which motor a set ends up on is decided entirely by the controller engine.
 
 > This is the design we are working towards. The current prototype sends a single stereo mix of all sound effects.
 
-Latency target: **under 20 ms** of processing, from the adapter writing a sound to the host sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller. See [latency by controller](protocols/README.md#latency).
+Latency target: **under 20 ms** of processing, from the adapter writing a sound to the controller engine sending it to the controller. The controller adds its own delay, which software cannot remove: the measured medians, themselves upper bounds, are 44–60 ms on a Switch Pro Controller and 48 ms on a Switch 2 Pro Controller. See [latency by controller](protocols/README.md#latency).
 
 ### Host app
 
-- **Mod manager:** downloads the mod index, matches the running game by executable name, enforces the [anti-cheat policy](anticheat-policy.md).
-- **Haptics engine** ([how it works](haptics-engine.md)): turns audio into haptic signals, in one of three ways depending on the hardware:
-  - **Waveform** (voice coils): close to the audio waveform itself, band-limited and compressed.
-  - **Parametric** (HD Rumble linear resonant actuators): extracts frequency and amplitude from the audio and sends them at the rate the controller can accept.
-  - **Envelope** (rumble motors): strength only.
+- **Mods:** installs and removes them, matches the running game by executable name, enforces the [anti-cheat policy](anticheat-policy.md). Downloading them from the mod index is planned.
+- **Controller check:** recognises the controller from what Windows knows about it, and asks the player to confirm it before HapticBus sends it any vibration. A format or strength that is meant for another controller may damage it, so when in doubt, nothing is sent.
+- **Guidance and warnings:** what to do next, and what is wrong if nothing vibrates.
 
-  Every output backend must cap the maximum strength, because some actuators can be damaged when driven at full power.
-- **Output backends:** one per controller family. Each declares its actuators and capabilities.
-- **Coexistence:** must play nicely with vendor software. For Flydigi controllers this means using the firmware's third-party takeover and the vendor engine's ownership lease rather than fighting over the device. On the Apex 6 Pro there is another option, confirmed to work: feed SFX-only audio to the vendor engine and let it do the audio-to-haptics step; strength is then set in the vendor's app. This shortcut is specific to Flydigi. On every other controller, audio-to-haptics and strength tuning are the host app's job. See [protocols/flydigi-apex6.md](protocols/flydigi-apex6.md).
+### Haptics engine
+
+The base that all controllers share ([how it works](haptics-engine.md)). It turns the sounds into haptic features: the strength and frequency of a low and a high band, and a pulse on sudden sounds. It knows nothing about the controller, so an improvement here reaches every controller whose engine builds on it.
+
+### Controller engines
+
+One per kind of controller, built on the haptics engine. Each one
+
+- fine-tunes the features for its hardware, for example by moving them to frequencies where the controller responds well;
+- turns them into the format that the controller understands:
+  - **Waveform** (voice coils, planned): close to the audio waveform itself, band-limited and compressed.
+  - **Parametric** (HD Rumble linear resonant actuators): frequency and strength, at the rate the controller can accept.
+  - **Envelope** (rumble motors, planned): strength only;
+- caps the maximum strength as the very last step, because some actuators can be damaged when driven at full power. No setting of a mod or a player can raise that cap.
+
+#### Flydigi Apex 6: an empty controller engine
+
+The Apex 6 follows the same architecture. Its controller engine is empty, because Flydigi's own engine already makes the haptics: HapticBus only hands it the sounds that the mod lists.
+
+- Flydigi's engine gets the sounds as they are, before the haptics engine. Changes to the shared base therefore make no difference on this controller.
+- Strength and feel are set in Flydigi's own app.
+- HapticBus sends no vibration to the controller itself, so it does not compete with Flydigi's software for it.
+
+See [protocols/flydigi-apex6.md](protocols/flydigi-apex6.md).
 
 ### Mod Studio
 
-Runs with the game. Shows every bus/event live with level meters, lets the author mute, solo, audition and feel each one on the controller, then exports a valid mod. This is what lets non-programmers make mods.
+Planned. Runs with the game. Shows every bus/event live with level meters, lets the author mute, solo, audition and feel each one on the controller, then exports a valid mod. This is what lets non-programmers make mods.
+
+## What you can contribute
+
+Pull requests are welcome for every part, with two limits:
+
+| Part | Pull requests |
+|---|---|
+| Host app, haptics engine, controller engines, tools for making mods | Welcome |
+| Mods | Welcome, in [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
+| Engine adapters | Source code only. They run inside games, so upstream compiles them; compiled files are not accepted |
+
+**A pull request that tunes the feel cannot raise the maximum strength** of a controller engine.
+
+The source code has not been published yet. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Open questions
 
