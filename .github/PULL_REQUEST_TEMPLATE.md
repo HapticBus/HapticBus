@@ -2,7 +2,8 @@
 
 ## How it was tested / 怎麼測試的
 
-- Controller / 手把:
+- Controller model / 手把型號:
+- Connection (USB, Bluetooth, 2.4 GHz) / 連接方式:
 - Game(s) / 遊戲:
 
 ## Checklist

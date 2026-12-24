@@ -123,7 +123,7 @@ Pull requests are welcome for every part, with two limits:
 | Mods | Welcome, in [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
 | Engine adapters | Source code only. They run inside games, so upstream compiles them; compiled files are not accepted |
 
-**A pull request that tunes the feel cannot raise the maximum strength** of a controller engine.
+**A pull request that tunes the feel cannot change the maximum strength** of a controller engine. Support for a new controller is marked experimental until two people have tested it on a real one; see [the rules](../CONTRIBUTING.md#controller-support-from-the-community).
 
 The source code has not been published yet. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 

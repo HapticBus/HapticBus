@@ -12,11 +12,15 @@
 - [ ] Nintendo Switch 2 Pro Controller: high band, frequency units and Bluetooth
 - [ ] Mod format v1 frozen
 
-## Phase 1 — Minimum viable product (first public announcement)
+## Phase 1 — First release
+
+The first release comes when all four kinds of controllers below work: Flydigi Apex 6, Nintendo Switch Pro, Sony DualSense and Xbox (XInput). There will be no trial version before that.
 
 - [ ] Host app: ring buffer, haptics engine, mod manager, anti-cheat guard
 - [ ] Flydigi Apex 6 Pro: hand the sound effects to Flydigi's engine, so its controller engine stays empty (works in one game; not released yet)
 - [ ] Controller engine for the Nintendo Switch Pro Controller, built on the shared haptics engine (first version used in one game; not released yet)
+- [ ] Controller engine for the Sony DualSense
+- [ ] Controller engine for XInput controllers (Xbox and compatibles)
 - [ ] First engine adapter: XAudio2 2.9 (used in one game; not released yet)
 - [ ] 2–3 Lv1 mods for popular games
 - [ ] Mod repository CI and index
@@ -24,7 +28,7 @@
 ## Phase 2 — Community
 
 - [ ] Mod Studio
-- [ ] Controller engines: DualSense, XInput, Nintendo Switch 2 Pro Controller
+- [ ] Controller engine for the Nintendo Switch 2 Pro Controller
 - [ ] Second engine adapter used in a game
 - [ ] Translations of the host app
 

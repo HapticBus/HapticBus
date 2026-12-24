@@ -7,6 +7,8 @@ English | [繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
 HapticBus is a community project that brings **audio-driven haptics to any controller, with music and dialogue kept out**.
 
 > ⚠️ **Status: early development.** Nothing is usable yet. Star / watch the repo if you want to follow along, or jump in if you want to help build it.
+>
+> ⬇️ **Downloads:** HapticBus has not been released yet. Once it is, the only official downloads will be the [Releases of this GitHub organisation](https://github.com/HapticBus/HapticBus/releases). Downloads on any other site are not ours.
 
 ---
 
@@ -59,6 +61,8 @@ More detail: [docs/architecture.md](docs/architecture.md)
 | Rumble motors | Any XInput controller (Xbox and compatibles) | SFX-driven rumble — BGM and dialogue no longer shake your hands |
 
 Want your controller supported? Open a [controller support request](../../issues/new/choose).
+
+Controller support made by the community is marked **experimental** until at least two people have tested it on a real controller. See [the rules](CONTRIBUTING.md#controller-support-from-the-community).
 
 ## Audio engines
 
