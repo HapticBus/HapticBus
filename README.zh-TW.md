@@ -38,11 +38,11 @@ HapticBus 直接接進遊戲的音效引擎，**只把你要的 bus** 送給手�
 | 部分 | 做什麼 | 誰維護 |
 |---|---|---|
 | **主程式** | 安裝與更新 MOD、辨識手把並請你確認、教學和警告 | 上游＋貢獻者 |
-| **引擎轉接器** | 接進一整類遊戲（Wwise、FMOD、Unreal、Unity），取出 MOD 列出的聲音 | 貢獻者提供原始碼，由上游編譯 |
+| **引擎轉接器** | 接進一整類遊戲（XAudio2、FMOD、Wwise、CRI、Unity……），取出 MOD 列出的聲音 | 貢獻者提供原始碼，由上游編譯 |
 | **音訊基底** | 所有手把共用：什麼聲音對應什麼震動特徵 | 上游＋貢獻者 |
 | **實現引擎** | 每種手把一個：細調手感、換成手把的格式、守住最大強度 | 上游＋貢獻者 |
 | **遊戲 MOD** | 每款遊戲幾個小小的**資料檔**：哪些聲音送進手把。一份 MOD 適用所有手把 | **所有人** —— 見 [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
-| **Mod Studio** | 遊戲執行時即時列出所有 bus 和事件，可以試聽、試震，一鍵匯出 MOD | 上游＋貢獻者 |
+| **Mod Studio**（規劃中） | 遊戲執行時即時列出所有 bus 和事件，可以試聽、試震，一鍵匯出 MOD | 上游＋貢獻者 |
 
 每支手把都走同一個架構。飛智八爪魚 6 的實現引擎是空的：震動由飛智的引擎產生，HapticBus 把音效交過去。
 
@@ -60,9 +60,15 @@ MOD 都是**純資料**：沒有程式碼、沒有 DLL。審核起來安全，�
 
 希望支援你的手把？請開一個[手把支援請求](../../issues/new/choose)。
 
-## 遊戲引擎（規劃中）
+## 遊戲的音效引擎
 
-Wwise · FMOD · Unreal Engine（透過 UE4SS）· Unity（透過 BepInEx / MelonLoader）
+| 狀態 | 音效引擎 |
+|---|---|
+| 在一款遊戲用過 | XAudio2 2.9 |
+| 做好了，目前只在遊戲外測過 | XAudio2 2.7 · FMOD Core · FMOD Ex · Wwise · CRI ADX2 · Unity 內建音訊 · Serious Engine · SCREAM/NCA |
+| 規劃中 | Unreal Engine 自己的音訊 |
+
+這些都還沒發布，而且大多只支援特定版本，詳見[完整表格](docs/mod-format.md#which-adapter-which-list)。不需要另外安裝 BepInEx 之類的 MOD 載入器。
 
 ## MOD 等級
 
@@ -74,7 +80,7 @@ Wwise · FMOD · Unreal Engine（透過 UE4SS）· Unity（透過 BepInEx / Melo
 | **Lv2** | 把特定 bus／事件分配給特定致動器（例如槍聲 → 右扳機） |
 | **Lv3** | 針對特定事件手工調校的觸覺效果 |
 
-用 Mod Studio 做 Lv1 很快，所以大多數遊戲都能很快有人適配。
+有了 Mod Studio 之後，做 Lv1 會很快，大多數遊戲都能很快有人適配。
 
 ## 反作弊
 

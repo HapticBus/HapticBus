@@ -4,11 +4,15 @@
 src/
   host/            host app: mods, controller check, ring buffer, anti-cheat guard, UI
   haptics/         haptics engine: the base that all controllers share
-  adapters/
-    wwise/         proxy-DLL adapter for Wwise games
-    fmod/          proxy-DLL adapter for FMOD games
-    unreal/        UE4SS mod: submix buffer listener
-    unity/         BepInEx / MelonLoader plugin
+  adapters/        one proxy DLL each
+    xaudio2/       XAudio2 2.9 and 2.7
+    fmod/          FMOD Core and FMOD Ex
+    wwise/         Wwise
+    cri/           CRI ADX2, in Unity games and built into the game's program
+    unity/         Unity's built-in audio
+    serious/       Serious Engine
+    scream-nca/    SCREAM/NCA
+    unreal/        Unreal Engine's own audio (not started)
   controllers/     controller engines
     flydigi-apex6/ Flydigi Apex 6 series: empty, hands the sounds to Flydigi's engine
     dualsense/     Sony DualSense
@@ -22,4 +26,4 @@ schema/
   mod.schema.json  mod format v1 (source of truth; copied to hapticbus-mods)
 ```
 
-Language and build system are not decided yet; this will be settled in Phase 0.
+The source code has not been published yet. The host app, the haptics engine and the controller engines are written in C# (.NET 10), the adapters in C++ (MSVC).

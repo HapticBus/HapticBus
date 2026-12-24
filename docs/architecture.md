@@ -41,24 +41,34 @@ Nothing has been released yet. This is what works in our own builds:
 | Flydigi Apex 6 series | [Empty](#flydigi-apex-6-an-empty-controller-engine): Flydigi's own engine makes the haptics. Used in one game, on an Apex 6 Pro |
 | Sony DualSense, XInput controllers, Nintendo Switch 2 Pro Controller | Planned |
 
+Sound effects can also be added to the game's own rumble; see [what has been tried](haptics-engine.md#together-with-the-games-own-rumble). The state of each adapter is in the table below.
+
 ## Components
 
 ### Engine adapters
 
 One adapter per audio engine family. Mods never ship code: the adapters come from this project, and only upstream compiles them.
 
-| Engine | Approach | Loader |
+| Audio engine | How the adapter takes out the sounds | State |
 |---|---|---|
-| Wwise | Hook the sound engine; tap the output of selected busses / events | proxy DLL |
-| FMOD | Attach a capture DSP to the channel group of selected buses | proxy DLL |
-| Unreal | Register a submix buffer listener on selected submixes | UE4SS |
-| Unity | Tap selected AudioMixer groups | BepInEx / MelonLoader |
+| XAudio2 2.9 | Recognises each listed sound by its data and mixes a copy | Used in one game |
+| XAudio2 2.7 | The same | Built |
+| FMOD Core, FMOD Ex | Recognises each listed sound and copies it on its channel, with a DSP of its own | Built |
+| Wwise | Adds an effect to the listed buses that only makes a copy | Built |
+| CRI ADX2 | In Unity games: copies the listed buses. Where CRI is part of the game's program: copies the listed cues | Built |
+| Unity's built-in audio | Recognises each listed sound by its name and copies it on its way to the mixer | Built |
+| Serious Engine, SCREAM/NCA | Mixes the listed sounds a second time inside the game's own mixer. Known builds only | Built |
+| Unreal Engine's own audio | Listens to the listed submixes | Planned |
+
+*Built* means finished, but only tested outside games so far. Which versions are supported, and which list each adapter reads, is in the [mod format](mod-format.md#which-adapter-which-list).
+
+Every finished adapter is a **proxy DLL**: one file next to the game's program, with the name of a system library that the game loads. It passes the game's calls on to the real library. It does not replace or change any file of the game, and it needs no mod loader such as BepInEx. Deleting the file removes the adapter.
 
 Each adapter:
 
 - applies the mod's [list](mod-format.md#which-adapter-which-list) and writes the audio into the ring buffer, split by sound category. It knows nothing about the controller;
-- exposes a live list of buses and events with levels, for Mod Studio;
-- never changes what the player hears.
+- never changes what the player hears;
+- will also show a live list of buses and events with levels, for Mod Studio (planned).
 
 ### Ring buffer
 
@@ -119,6 +129,5 @@ The source code has not been published yet. See [CONTRIBUTING.md](../CONTRIBUTIN
 
 ## Open questions
 
-- The game's own rumble: haptics from sound effects should be added on top of it, and a mod can choose how ([`outputs.blend`](mod-format.md#blend)). Not implemented yet. How to get at that rumble without another tool writing to the same controller is still open.
 - Whether a game with no hookable engine should fall back to real-time source separation (speech / music / effects) on the process's audio, at higher latency.
 - Lv3 effect asset format (schema v2).

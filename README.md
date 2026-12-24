@@ -38,11 +38,11 @@ You still hear everything exactly as before. Your hands only feel what should be
 | Part | What it does | Who maintains it |
 |---|---|---|
 | **Host app** | Installs and updates mods, recognises your controller and asks you to confirm it, shows guidance and warnings | Upstream + contributors |
-| **Engine adapters** | Hook a family of games (Wwise, FMOD, Unreal, Unity) and take out the sounds that the mod lists | Contributors send source code, upstream compiles it |
+| **Engine adapters** | Hook a family of games (XAudio2, FMOD, Wwise, CRI, Unity…) and take out the sounds that the mod lists | Contributors send source code, upstream compiles it |
 | **Haptics engine** | The base that all controllers share: which sound gets which haptic features | Upstream + contributors |
 | **Controller engines** | One per kind of controller: fine-tuning, the controller's own format, maximum strength | Upstream + contributors |
 | **Game mods** | A few small **data files** per game: which sounds go to the controller. One mod serves all controllers | **Everyone** — see [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
-| **Mod Studio** | Shows every bus and event live while the game runs, lets you audition and feel them, exports a mod in one click | Upstream + contributors |
+| **Mod Studio** (planned) | Shows every bus and event live while the game runs, lets you audition and feel them, exports a mod in one click | Upstream + contributors |
 
 Every controller goes through the same parts. For the Flydigi Apex 6, the controller engine is simply empty: Flydigi's own engine makes the haptics, and HapticBus hands it the sounds.
 
@@ -60,9 +60,15 @@ More detail: [docs/architecture.md](docs/architecture.md)
 
 Want your controller supported? Open a [controller support request](../../issues/new/choose).
 
-## Game engines (planned)
+## Audio engines
 
-Wwise · FMOD · Unreal Engine (via UE4SS) · Unity (via BepInEx / MelonLoader)
+| State | Audio engines |
+|---|---|
+| Used in one game | XAudio2 2.9 |
+| Built, only tested outside games so far | XAudio2 2.7 · FMOD Core · FMOD Ex · Wwise · CRI ADX2 · Unity's built-in audio · Serious Engine · SCREAM/NCA |
+| Planned | Unreal Engine's own audio |
+
+None of them has been released yet, and most support certain versions only: see [the full table](docs/mod-format.md#which-adapter-which-list). They need no mod loader such as BepInEx.
 
 ## Mod levels
 
@@ -74,7 +80,7 @@ Only Lv1 exists so far. Lv2 and Lv3 are planned.
 | **Lv2** | Route specific buses/events to specific actuators (e.g. gunshots → right trigger) |
 | **Lv3** | Hand-tuned haptic effects for specific events |
 
-Lv1 is quick to make with Mod Studio, so most games can get one fast.
+With Mod Studio, Lv1 will be quick to make, so most games can get one fast.
 
 ## Anti-cheat
 

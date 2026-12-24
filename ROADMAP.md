@@ -17,7 +17,7 @@
 - [ ] Host app: ring buffer, haptics engine, mod manager, anti-cheat guard
 - [ ] Flydigi Apex 6 Pro: hand the sound effects to Flydigi's engine, so its controller engine stays empty (works in one game; not released yet)
 - [ ] Controller engine for the Nintendo Switch Pro Controller, built on the shared haptics engine (first version used in one game; not released yet)
-- [ ] One engine adapter (Unreal or Wwise)
+- [ ] First engine adapter: XAudio2 2.9 (used in one game; not released yet)
 - [ ] 2–3 Lv1 mods for popular games
 - [ ] Mod repository CI and index
 
@@ -25,11 +25,12 @@
 
 - [ ] Mod Studio
 - [ ] Controller engines: DualSense, XInput, Nintendo Switch 2 Pro Controller
-- [ ] Second engine adapter
+- [ ] Second engine adapter used in a game
 - [ ] Translations of the host app
 
 ## Phase 3 — Coverage
 
-- [ ] Remaining engine adapters (FMOD, Unity)
+- [ ] Other engine adapters: XAudio2 2.7, FMOD Core, FMOD Ex, Wwise, CRI ADX2, Unity's built-in audio, Serious Engine, SCREAM/NCA (built, only tested outside games)
+- [ ] Engine adapter for Unreal Engine's own audio
 - [ ] Lv2 mapping UI in Mod Studio
 - [ ] Mod format v2 with Lv3 effects

@@ -33,7 +33,12 @@ The 30 ms are a compromise: longer than one stroke of an engine at 35 Hz and abo
 
 ## Together with the game's own rumble
 
-Haptics from sound effects are laid **over** the rumble that the game already sends; they do not replace it. The rules below exist in the host app and are tested by calculation only. Reading the game's rumble is not implemented yet.
+Haptics from sound effects are laid **over** the rumble that the game already sends; they do not replace it.
+
+This works in our own build, which has not been released yet. The adapter in the game reads the rumble that the game sends through XInput. The host app then takes over: the game's rumble no longer goes to the controller directly, but is added to the haptics from sound effects, so that only one program sends vibration.
+
+- **Tried:** in one game, on a Switch Pro Controller over USB: the game's rumble alone, both together, and the sound effects alone.
+- **Not tried yet:** Bluetooth, long sessions, and other controllers.
 
 The game's large motor becomes the low band and its small motor the high band. Both layers are combined just before the controller's format. The settings are [`outputs.blend`](mod-format.md#blend) of a mod:
 
