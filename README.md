@@ -39,7 +39,7 @@ You still hear everything exactly as before. Your hands only feel what should be
 |---|---|---|
 | **Host app** | Runs in the background, turns audio into haptics, drives your controller, manages and updates mods | Upstream |
 | **Engine adapters** | Hook a family of games (Wwise, FMOD, Unreal, Unity), list their buses and events, tap the selected audio | Upstream + core contributors |
-| **Game mods** | A small **data file** per game: which buses/events go to the controller, and how strongly | **Everyone** — see [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
+| **Game mods** | A few small **data files** per game: which sounds go to the controller, and how strongly | **Everyone** — see [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
 | **Output backends** | Talk to each controller family | Upstream + contributors |
 | **Mod Studio** | Shows every bus and event live while the game runs, lets you audition and feel them, exports a mod in one click | Upstream |
 
@@ -62,6 +62,8 @@ Want your controller supported? Open a [controller support request](../../issues
 Wwise · FMOD · Unreal Engine (via UE4SS) · Unity (via BepInEx / MelonLoader)
 
 ## Mod levels
+
+Only Lv1 exists so far. Lv2 and Lv3 are planned.
 
 | Level | What it does |
 |---|---|

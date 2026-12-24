@@ -24,7 +24,7 @@ The names in `code style` below are the [`outputs.analysis`](mod-format.md#analy
 4. **Gate.** Nothing below `gate.thresholdDb`. Once open, it closes 3 dB lower, or it would flutter.
 5. **Compressor**, with make-up gain so that a full-scale sound always gives strength 1. Without it, the gentlest settings would be the strongest at full volume.
 6. **Curve.** Strength to the power of `gamma`.
-7. **Frequency.** The high band uses the centre of its spectrum, the low band an estimate from the slope of the signal over about 20–40 ms. Each is moved, on a logarithmic scale, to its half of `tactileRangeHz`; the halves meet at the geometric mean.
+7. **Frequency.** The high band uses the centre of its spectrum, the low band an estimate from the slope of the signal over about 20–40 ms. Each is moved, on a logarithmic scale, to its half of the range that hands can feel, 40–320 Hz by default; the halves meet at the geometric mean. That range belongs to the controller, so a mod cannot set it.
 8. **Emphasis.** Spectral flux: how much does the sound grow in eight octave bands at once, compared with the loudest of the last 30 ms? It counts as a hit if that is well above the median of the last 200 ms. `sensitivity` sets how far above, `minIntervalMs` how soon the next one may follow. The pulse is as strong as the sound, times `strength`.
 
 The 30 ms are a compromise: longer than one stroke of an engine at 35 Hz and above, shorter than the gap between shots at 16 per second.
@@ -37,7 +37,7 @@ The game's large motor becomes the low band and its small motor the high band. B
 
 1. The game's layer is multiplied by `nativeGain`, up to full strength.
 2. The sound layer is multiplied by `audioGain`, and turned down by up to `duckDb` while the stronger of the game's two motors is at full strength. This keeps the two from blurring.
-3. `mix` adds them. When a band comes near the controller's limit, the sound layer is turned down gradually, so that it never needs more than the room the game's layer leaves. `max` takes the stronger one in each band. `nativeOnly` and `audioOnly` are for comparison.
+3. `mix` adds them. When a band comes near the controller's limit, the sound layer is turned down gradually, so that it never needs more than the room the game's layer leaves. `max` takes the stronger one in each band. For comparison, the app can also use only one of the two layers; a mod cannot ask for that.
 
 A common limiter over the sum would also turn down the game's own rumble. Here only the sound layer gives way, so with `mix` and `max` the result is never weaker than the game's layer alone, also after rounding to the steps of the controller's format. The price: while the game rumbles at full strength, sounds add little or nothing.
 
@@ -73,6 +73,6 @@ The mean meets the 20 ms target; the slowest cases do not, because they wait for
 
 ## What it cannot do
 
-- **The gate does not keep music or voices out.** If they get this far at normal volume, they vibrate like any other sound. They have to be removed in the game, by `routing` or a sound list.
+- **The gate does not keep music or voices out.** If they get this far at normal volume, they vibrate like any other sound. They have to be kept out in the game, by the mod's list.
 - An engine below about 30 Hz can still be taken for a row of hits.
-- Settings per `mapping` entry have no effect yet: the game sends a single stereo mix.
+- Different sounds cannot get different settings yet: the game sends a single stereo mix.

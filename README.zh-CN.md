@@ -39,7 +39,7 @@ HapticBus 直接接进游戏的音效引擎，**只把你要的 bus** 送给手�
 |---|---|---|
 | **主程序** | 常驻背景，把声音转成触觉、驱动手柄、管理与更新 MOD | 上游 |
 | **引擎转接器** | 接进一整类游戏（Wwise、FMOD、Unreal、Unity），列出 bus 和事件，捕获指定的音频 | 上游＋核心贡献者 |
-| **游戏 MOD** | 每款游戏一份小小的**数据文件**：哪些 bus／事件送进手柄、强度多少 | **所有人** —— 见 [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
+| **游戏 MOD** | 每款游戏几个小小的**数据文件**：哪些声音送进手柄、强度多少 | **所有人** —— 见 [hapticbus-mods](https://github.com/HapticBus/hapticbus-mods) |
 | **输出端** | 负责跟各家手柄沟通 | 上游＋贡献者 |
 | **Mod Studio** | 游戏运行时即时列出所有 bus 和事件，可以试听、试震，一键导出 MOD | 上游 |
 
@@ -62,6 +62,8 @@ HapticBus 直接接进游戏的音效引擎，**只把你要的 bus** 送给手�
 Wwise · FMOD · Unreal Engine（通过 UE4SS）· Unity（通过 BepInEx / MelonLoader）
 
 ## MOD 等级
+
+目前只有 Lv1，Lv2 和 Lv3 还在规划。
 
 | 等级 | 内容 |
 |---|---|

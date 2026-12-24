@@ -33,13 +33,13 @@ One adapter per audio engine family, shipped and signed by upstream. Mods never 
 
 Each adapter:
 
-- applies the mod's `routing` (or `sounds` list) and writes the audio into the ring buffer, split by sound category. It knows nothing about the controller;
+- applies the mod's [list](mod-format.md#which-adapter-which-list) and writes the audio into the ring buffer, split by sound category. It knows nothing about the controller;
 - exposes a live list of buses and events with levels, for Mod Studio;
 - never changes what the player hears.
 
 ### Ring buffer
 
-Lock-free single-producer / single-consumer shared memory, fixed sample rate (target 48 kHz float). It carries one stereo set per sound category: up to 8 sets, each tagged with the category ID from the mod. Which motor a set ends up on is decided entirely by the host app, which applies the mod's `mapping` to the controller in use.
+Lock-free single-producer / single-consumer shared memory, fixed sample rate (target 48 kHz float). It carries one stereo set per sound category: up to 8 sets, each tagged with the category ID from the mod. Which motor a set ends up on is decided entirely by the host app, for the controller in use.
 
 > This is the design we are working towards. The current prototype sends a single stereo mix of all sound effects.
 
@@ -47,7 +47,7 @@ Latency target: **under 20 ms** of processing, from the adapter writing a sound 
 
 ### Host app
 
-- **Mod manager:** downloads the mod index, matches the running game by executable name (and hash when present), enforces the [anti-cheat policy](anticheat-policy.md).
+- **Mod manager:** downloads the mod index, matches the running game by executable name, enforces the [anti-cheat policy](anticheat-policy.md).
 - **Haptics engine** ([how it works](haptics-engine.md)): turns audio into haptic signals, in one of three ways depending on the hardware:
   - **Waveform** (voice coils): close to the audio waveform itself, band-limited and compressed.
   - **Parametric** (HD Rumble linear resonant actuators): extracts frequency and amplitude from the audio and sends them at the rate the controller can accept.
@@ -59,7 +59,7 @@ Latency target: **under 20 ms** of processing, from the adapter writing a sound 
 
 ### Mod Studio
 
-Runs with the game. Shows every bus/event live with level meters, lets the author mute, solo, audition and feel each one on the controller, then exports a valid `mod.json`. This is what lets non-programmers make mods.
+Runs with the game. Shows every bus/event live with level meters, lets the author mute, solo, audition and feel each one on the controller, then exports a valid mod. This is what lets non-programmers make mods.
 
 ## Open questions
 
